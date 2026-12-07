@@ -22,14 +22,22 @@
 <h1>✞ Reza do terço, rosário e oração ✞</h1>
 <p>Consagrado à disciplina, fé e adoração do Cristão(ã) Católico(a)</p>
 <!-- Barra de Pesquisa (abaixo do título) -->
-<div class="search-bar-wrapper">
+
+
+<div class="header-intro-grid"><section aria-labelledby="welcomeTitle" class="app-welcome app-welcome-in-header">
+<div class="app-welcome-copy">
+<span class="app-overline">Reze, conheça e medite</span>
+<h2 id="welcomeTitle">Sua fé, em cada momento do dia</h2>
+<p>Encontre suas orações, aprofunde a fé e consulte documentos da Igreja em um só lugar, no seu ritmo.</p><p class="header-welcome-detail">Reze e consulte: Orações, Terço e fontes da Igreja. Encontre orações e mistérios do Terço ou consulte fontes católicas, no seu ritmo.</p>
+<div class="app-welcome-actions"><a href="#misteriosGroup">Começar pelos mistérios</a><a class="app-action-secondary" href="#biblioteca-catolica">Consultar a biblioteca</a></div>
+</div>
+</section><div class="header-tools"><div class="search-bar-wrapper">
 <div class="search-bar" id="mainSearchBar">
 <input aria-describedby="searchHelp" aria-label="Pesquisar no site" id="searchInput" placeholder="Buscar oração, terço, mistério ou categoria" type="text"/>
 <button aria-label="Executar busca" id="searchButton">Buscar</button>
 </div><small class="search-help" id="searchHelp">A busca procura títulos das orações e categorias desta página.</small>
 <p aria-atomic="true" aria-live="polite" class="search-status" id="searchStatus" role="status"></p>
-</div>
-<div class="header-actions-wrapper">
+</div><div class="header-actions-wrapper">
 <div id="radio-player-container">
 <audio id="catholicRadio" playsinline="" preload="none"></audio>
 <button aria-label="Tocar ou pausar Rádio Católica" aria-pressed="false" id="radio-player-button" type="button">▶</button>
@@ -44,18 +52,10 @@
                 💬
             </button>
 </div>
-</div>
-</header>
+</div></div></div></header>
 <main>
 <!-- Navegação de consulta inspirada em aplicativos, sem remover os conteúdos originais. -->
-<section aria-labelledby="welcomeTitle" class="app-welcome">
-<div class="app-welcome-copy">
-<span class="app-overline">Reze e consulte</span>
-<h2 id="welcomeTitle">Orações, Terço e fontes da Igreja</h2>
-<p>Encontre orações e mistérios do Terço ou consulte fontes católicas, no seu ritmo.</p>
-<div class="app-welcome-actions"><a href="#misteriosGroup">Começar pelos mistérios</a><a class="app-action-secondary" href="#biblioteca-catolica">Consultar a biblioteca</a></div>
-</div>
-</section>
+
 <nav aria-label="Acesso rápido às seções" class="app-quick-nav"><a href="#misteriosGroup"><span aria-hidden="true">✧</span><strong>Mistérios do Terço</strong><small>Comece por aqui</small></a><a href="#biblioteca-catolica"><span aria-hidden="true">▤</span><strong>Biblioteca Católica</strong><small>Documentos e consulta</small></a></nav>
 <details class="app-daily secondary-disclosure" id="vida-diaria"><summary><strong id="dailyTitle">Para rezar e refletir</strong><small>Liturgia e conteúdos diários de fonte externa</small></summary><div class="app-daily-grid">
 <button aria-haspopup="dialog" aria-label="Abrir Liturgia diária atualizada do Portal Homilias" class="daily-embed-trigger" data-modal-target="modalDailyLiturgy" type="button"><span aria-hidden="true">✦</span><span><strong>Liturgia do dia</strong><small>Leituras e calendário · Portal Homilias</small></span><b aria-hidden="true">↗</b></button>
@@ -1891,11 +1891,11 @@
 <button class="auth-tab active" data-tab="login">Entrar</button>
 <button class="auth-tab" data-tab="register">Criar Conta</button>
 </div>
-<div class="auth-error" id="authError"></div>
+<div aria-live="polite" class="auth-error" id="authError" role="status"></div>
 <!-- Formulário de Login -->
 <form class="auth-form" id="loginForm">
-<input aria-label="E-mail para entrar" id="loginEmail" placeholder="E-mail" required="" type="email"/>
-<input aria-label="Senha para entrar" id="loginPassword" placeholder="Senha" required="" type="password"/>
+<input aria-label="E-mail para entrar" autocomplete="email" id="loginEmail" placeholder="E-mail" required="" type="email"/>
+<input aria-label="Senha para entrar" autocomplete="current-password" id="loginPassword" placeholder="Senha" required="" type="password"/>
 <button class="btn-auth-submit" type="submit">Entrar</button>
 <button class="forgot-password-link" id="resendConfirmationBtn" style="display:none" type="button">Reenviar confirmação do e-mail</button>
 <button class="forgot-password-link" id="forgotPasswordBtn" type="button">Esqueci minha senha</button>
@@ -1908,9 +1908,9 @@
 </form>
 <!-- Formulário de Cadastro -->
 <form class="auth-form hidden" id="registerForm">
-<input aria-label="Nome completo para criar conta" id="registerName" placeholder="Nome completo" required="" type="text"/>
-<input aria-label="E-mail para criar conta" id="registerEmail" placeholder="E-mail" required="" type="email"/>
-<input aria-label="Senha para criar conta" id="registerPassword" minlength="8" placeholder="Senha (mínimo 8 caracteres)" required="" type="password"/>
+<input aria-label="Nome completo para criar conta" autocomplete="name" id="registerName" placeholder="Nome completo" required="" type="text"/>
+<input aria-label="E-mail para criar conta" autocomplete="email" id="registerEmail" placeholder="E-mail" required="" type="email"/>
+<input aria-label="Senha para criar conta" autocomplete="new-password" id="registerPassword" minlength="8" placeholder="Senha (mínimo 8 caracteres)" required="" type="password"/>
 <button class="btn-auth-submit" type="submit">Criar Conta</button>
 <div class="auth-divider">ou continue com</div>
 <div class="social-login">
@@ -1921,14 +1921,14 @@
 </form>
 <form class="auth-form hidden" id="resetPasswordForm">
 <p style="color:var(--text-muted);font-size:.9rem">Informe seu e-mail e enviaremos um link para redefinir a senha.</p>
-<input aria-label="E-mail da conta para recuperar a senha" id="resetEmail" placeholder="E-mail da conta" required="" type="email"/>
+<input aria-label="E-mail da conta para recuperar a senha" autocomplete="email" id="resetEmail" placeholder="E-mail da conta" required="" type="email"/>
 <button class="btn-auth-submit" type="submit">Enviar link de recuperação</button>
 <button class="forgot-password-link" id="backToLoginFromReset" type="button">Voltar para entrar</button>
 </form>
 <form class="auth-form hidden" id="newPasswordForm">
 <p style="color:var(--text-muted);font-size:.9rem">Escolha uma nova senha para sua conta.</p>
-<input aria-label="Nova senha da conta" id="recoveryNewPassword" minlength="8" placeholder="Nova senha (mínimo 8 caracteres)" required="" type="password"/>
-<input aria-label="Confirmação da nova senha" id="recoveryConfirmPassword" minlength="8" placeholder="Confirme a nova senha" required="" type="password"/>
+<input aria-label="Nova senha da conta" autocomplete="new-password" id="recoveryNewPassword" minlength="8" placeholder="Nova senha (mínimo 8 caracteres)" required="" type="password"/>
+<input aria-label="Confirmação da nova senha" autocomplete="new-password" id="recoveryConfirmPassword" minlength="8" placeholder="Confirme a nova senha" required="" type="password"/>
 <button class="btn-auth-submit" type="submit">Salvar nova senha</button>
 <button class="forgot-password-link" id="backToLoginFromRecovery" type="button">Voltar para entrar</button>
 </form>
@@ -1948,8 +1948,8 @@
 <span id="avatarPlaceholderLarge">👤</span>
 </div>
 <div>
-<div class="profile-name" id="profileDisplayNameLarge">Fernando Henrique</div>
-<div class="profile-email" id="profileEmailLarge">fernando30henrique@gmail.com</div>
+<div class="profile-name" id="profileDisplayNameLarge">Usuário</div>
+<div class="profile-email" id="profileEmailLarge">E-mail não informado</div>
 <div class="profile-verified" id="profileVerifiedLarge">Verificação da conta</div>
 </div>
 </div>
