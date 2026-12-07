@@ -369,7 +369,7 @@
       const renderId = ++feedbackRenderId;
       const isCurrentRender = () => renderId === feedbackRenderId;
       const showFeedbackLoadError = () => {
-        feedbackList.innerHTML = '<p role="status" aria-live="polite" style="color:#888;text-align:center;padding:1rem">Não foi possível obter resposta do serviço. Confira sua conexão e tente novamente.</p><div style="text-align:center"><button type="button" data-feedback-retry>Tentar novamente</button></div>';
+        feedbackList.innerHTML = '<p role="status" aria-live="polite" style="color:#888;text-align:center;padding:1rem">Não foi possível obter resposta do serviço. Confira sua conexão e tente novamente.</p><div style="text-align:center"><button type="button" class="feedback-retry-btn" data-feedback-retry>Tentar novamente</button></div>';
       };
       updateFeedbackAliasNotice();
       feedbackList.innerHTML = '<p role="status" aria-live="polite" style="color:#888;text-align:center;padding:1rem">Carregando mensagens…</p>';
