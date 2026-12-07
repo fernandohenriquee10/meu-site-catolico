@@ -1569,3 +1569,19 @@
 }
 
 [hidden] { display: none !important; }
+
+.feedback-modal .feedback-retry-btn {
+    min-height: 44px;
+    margin: .25rem auto .5rem;
+    padding: .65rem 1.1rem;
+    border: 1px solid var(--primary-dark);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--primary-dark);
+    font: 600 .92rem 'Poppins', sans-serif;
+    cursor: pointer;
+}
+.feedback-modal .feedback-retry-btn:hover {
+    background: #fff5f8;
+    border-color: var(--primary);
+}
