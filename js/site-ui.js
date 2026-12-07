@@ -172,7 +172,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (modal.hasAttribute('data-daily-dialog')) {
                 const dateLabel = modal.querySelector('[data-daily-date]');
                 if (dateLabel) {
-                    const today = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full', timeZone: 'America/Bahia' }).format(new Date());
+                    const today = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full', timeZone: 'America/Sao_Paulo' }).format(new Date());
                     dateLabel.textContent = `Data no horário de Brasília: ${today}. Confirme a data na página externa.`;
                 }
                 loadDailyReferences(modal);
