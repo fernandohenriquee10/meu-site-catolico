@@ -35,7 +35,7 @@
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[ch]));
     const showModal = (id) => window.abrirModalPorId?.(id);
-    const APP_REDIRECT_URL = 'https://remarkable-taffy-ba71a8.netlify.app/';    // A prévia Netlify não deve iniciar fluxos que enviem callbacks de autenticação.    // A allowlist de redirects do Supabase não é pública; qualquer callback poderia cair no Site URL (produção).    const PREVIEW_REDIRECT_BLOCKED = window.location.origin !== APP_REDIRECT_URL.replace(/\/$/, '');    const blockPreviewRedirect = () => {      if (!PREVIEW_REDIRECT_BLOCKED) return false;      showError('A autenticação com retorno por e-mail/provedor está pausada nesta prévia para evitar redirecionamento à produção.');      return true;    };
+    const APP_REDIRECT_URL = 'https://remarkable-taffy-ba71a8.netlify.app/'; const PREVIEW_REDIRECT_BLOCKED = window.location.origin !== new URL(APP_REDIRECT_URL).origin; const blockPreviewRedirect = () => { if (!PREVIEW_REDIRECT_BLOCKED) return false; showError('A autenticação com retorno por e-mail/provedor está pausada nesta prévia para evitar redirecionamento à produção.'); return true; };
     // authButton ganha data-modal-target só após consultar a sessão do Supabase;
     // por isso o listener genérico instalado antes não o captura.
     authButton.addEventListener('click', (event) => {
@@ -504,7 +504,7 @@
     $('backToLoginFromReset').addEventListener('click', () => setAuthView('login'));
     $('backToLoginFromRecovery').addEventListener('click', () => setAuthView('login'));
 
-    $('resetPasswor
+    $('resetPasswordForm').addEventListener('submit', async (event) => { event.preventDefault(); if (blockPreviewRedirect()) return;dForm').addEventListener('submit', async (event) => { event.preventDefault(); if (blockPreviewRedirect()) return;
       event.preventDefault();
       try { showError('');
       const email = $('resetEmail').value.trim();
@@ -560,7 +560,7 @@
       } catch (error) { console.error('Falha de autenticação:', error); showError('Não foi possível conectar ao serviço de contas. Confira a internet e tente novamente mais tarde.'); }
     });
 
-    document.querySelectorAll('.social-btn').forEach((button) => button.addEventListener('click', async () => { if (blockPreviewRedirect()) return; if (blockPreviewRedirect()) return;
+    document.querySelectorAll('.social-btn').forEach((button) => button.addEventListener('click', async () => { if (blockPreviewRedirect()) return;
       showError('');
       const provider = button.dataset.social;
       if (!['google', 'facebook', 'apple'].includes(provider)) return showError('Opção de acesso inválida.');
@@ -682,7 +682,7 @@
       $('editPublicAliasForm').classList.add('active');
     });
 
-    $('saveEmailBtn').addEventListener('click', async () => { if (blockPreviewRedirect()) return; if (blockPreviewRedirect()) return;
+    $('saveEmailBtn').addEventListener('click', async () => { if (blockPreviewRedirect()) return;
       const email = $('editEmail').value.trim();
       if (!email || !email.includes('@')) return alert('Digite um e-mail válido.');
       const { error } = await client.auth.updateUser({ email });
