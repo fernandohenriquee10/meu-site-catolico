@@ -15,6 +15,7 @@
     let currentProfile = null;
     let isFeedbackAdministrator = false;
     let processingSession = false;
+    let feedbackRenderId = 0;
 
     const showError = (message) => { if (authError) authError.textContent = message; };
     const setResendConfirmationVisible = (visible) => { $('resendConfirmationBtn').style.display = visible ? 'inline-block' : 'none'; };
@@ -365,21 +366,33 @@
         feedbackList.innerHTML = '<p style="color:#888;text-align:center;padding:1rem">Configure a conexão segura do banco para carregar as mensagens.</p>';
         return;
       }
+      const renderId = ++feedbackRenderId;
+      const isCurrentRender = () => renderId === feedbackRenderId;
+      const showFeedbackLoadError = () => {
+        feedbackList.innerHTML = '<p role="status" aria-live="polite" style="color:#888;text-align:center;padding:1rem">Não foi possível obter resposta do serviço. Confira sua conexão e tente novamente.</p><div style="text-align:center"><button type="button" class="feedback-retry-btn" data-feedback-retry>Tentar novamente</button></div>';
+      };
       updateFeedbackAliasNotice();
-      await renderModerationQueue();
-      feedbackList.innerHTML = '<p style="color:#888;text-align:center;padding:1rem">Carregando mensagens…</p>';
-      let ownMessageIds = new Set();
+      feedbackList.innerHTML = '<p role="status" aria-live="polite" style="color:#888;text-align:center;padding:1rem">Carregando mensagens…</p>';
+      const timeoutId = setTimeout(() => {
+        if (isCurrentRender()) showFeedbackLoadError();
+      }, 15000);
+      try {
+        await renderModerationQueue();
+        if (!isCurrentRender()) return;
+        let ownMessageIds = new Set();
       if (currentUser) {
         const { data: ownRows, error: ownRowsError } = await client.rpc('my_feedback_message_ids');
+        if (!isCurrentRender()) return;
         if (ownRowsError) console.warn('Não foi possível identificar as próprias mensagens:', ownRowsError);
         else ownMessageIds = new Set((ownRows || []).map((row) => row.message_id));
       }
       const { data, error } = await client.from('feedback_messages_public')
         .select('id,author_name,text,created_at,updated_at,moderation_status,avatar_path')
         .order('created_at', { ascending: false });
+      if (!isCurrentRender()) return;
       if (error) {
         console.error('Falha ao carregar conversas:', error);
-        feedbackList.innerHTML = '<p style="color:#888;text-align:center;padding:1rem">Não foi possível carregar as mensagens.</p>';
+        showFeedbackLoadError();
         return;
       }
       if (!data?.length) {
@@ -440,7 +453,17 @@
         button.disabled = true;
         alert('Denúncia recebida. Ela será analisada pelo administrador; o envio não remove automaticamente a mensagem nem suspende a conta.');
       }));
+      } catch (error) {
+        console.error('Falha durante o carregamento das mensagens:', error);
+        if (isCurrentRender()) showFeedbackLoadError();
+      } finally {
+        clearTimeout(timeoutId);
+      }
     }
+
+    feedbackList.addEventListener('click', (event) => {
+      if (event.target.closest('[data-feedback-retry]')) renderFeedback();
+    });
 
     if (typeof window.supabase === 'undefined') {
       showError('A biblioteca de conexão não carregou. Verifique sua internet.');
