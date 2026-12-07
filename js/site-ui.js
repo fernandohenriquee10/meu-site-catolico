@@ -111,6 +111,52 @@ document.addEventListener('DOMContentLoaded', () => {
             lastModalTrigger = null;
         };
 
+        const dailyLoads = new WeakMap();
+        async function loadDailyReferences(modal) {
+            const target = modal.querySelector('[data-daily-metadata]');
+            if (!target) return;
+            const previous = dailyLoads.get(modal);
+            if (previous) previous.abort();
+            const controller = new AbortController();
+            dailyLoads.set(modal, controller);
+            const timer = setTimeout(() => controller.abort(), 8000);
+            target.textContent = 'Consultando as referências litúrgicas do dia…';
+            try {
+                const today = new Intl.DateTimeFormat('en-CA', { year:'numeric', month:'2-digit', day:'2-digit', timeZone:'America/Sao_Paulo' }).format(new Date());
+                const endpoint = new URL('https://api-liturgia-diaria.vercel.app/cnbb');
+                endpoint.searchParams.set('date', today);
+                const response = await fetch(endpoint, { signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer' });
+                if (!response.ok) throw new Error('Fonte temporariamente indisponível');
+                const data = await response.json();
+                if (data.date !== today || data.source !== 'CNBB' || !Array.isArray(data.celebrations)) throw new Error('Data ou formato não confirmados');
+                const celebration = data.celebrations[0];
+                if (!celebration || !Array.isArray(celebration.readings)) throw new Error('Referências não disponíveis');
+                if (dailyLoads.get(modal) !== controller) return;
+                target.replaceChildren();
+                const addText = (text) => {
+                    const row = document.createElement('p');
+                    row.textContent = String(text).replace(/[\u0000-\u001f]/g, ' ').slice(0, 220);
+                    target.appendChild(row);
+                };
+                addText(celebration.title || 'Celebração do dia');
+                let count = 0;
+                celebration.readings.forEach(reading => {
+                    if (!reading || typeof reading !== 'object') return;
+                    if (modal.id === 'modalDailyGospel' && reading.type !== 'gospel') return;
+                    const label = typeof reading.title === 'string' ? reading.title : 'Leitura';
+                    const reference = typeof reading.ref === 'string' && reading.ref ? reading.ref : (typeof reading.start === 'string' ? reading.start : 'Confira na fonte');
+                    addText(`${label}: ${reference}`);
+                    count++;
+                });
+                if (!count) addText('Referências indisponíveis; consulte a fonte abaixo.');
+                addText('Referências: API independente a partir da CNBB. Confira possíveis celebrações locais.');
+            } catch (error) {
+                if (dailyLoads.get(modal) === controller) target.textContent = 'Não foi possível confirmar as referências de hoje. Use os links das fontes abaixo.';
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
         window.abrirModalPorId = (id) => {
             const modal = document.getElementById(id);
             if (!modal || !modal.matches('.modal[role="dialog"]')) return;
@@ -127,8 +173,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 const dateLabel = modal.querySelector('[data-daily-date]');
                 if (dateLabel) {
                     const today = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full', timeZone: 'America/Bahia' }).format(new Date());
-                    dateLabel.textContent = `Data em Barra do Choça: ${today}. Confirme a data na página externa.`;
+                    dateLabel.textContent = `Data no horário de Brasília: ${today}. Confirme a data na página externa.`;
                 }
+                loadDailyReferences(modal);
             }
             requestAnimationFrame(() => {
                 const focusables = getModalFocusables(modal);
