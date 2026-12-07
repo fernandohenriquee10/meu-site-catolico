@@ -1585,3 +1585,4 @@
     background: #fff5f8;
     border-color: var(--primary);
 }
+.daily-source-modal .modal-content { overflow-y:auto; }
