@@ -1,9 +1,7 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"/>
-
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta content="#8e0038" name="theme-color"/>
 <meta content="Site de Reza do Terço, Rosário, Quaresma de São Miguel, Palavras de Cristo e Orações Católicas para edificação espiritual e disciplina cristã." name="description"/>
@@ -24,17 +22,26 @@
 <h1>✞ Reza do terço, rosário e oração ✞</h1>
 <p>Consagrado à disciplina, fé e adoração do Cristão(ã) Católico(a)</p>
 <!-- Barra de Pesquisa (abaixo do título) -->
-<div class="search-bar-wrapper">
+
+
+<div class="header-intro-grid"><section aria-labelledby="welcomeTitle" class="app-welcome app-welcome-in-header">
+<div class="app-welcome-copy">
+<span class="app-overline">Reze, conheça e medite</span>
+<h2 id="welcomeTitle">Sua fé, em cada momento do dia</h2>
+<p>Encontre suas orações, aprofunde a fé e consulte documentos da Igreja em um só lugar, no seu ritmo.</p>
+<div class="app-welcome-actions"><a href="#misteriosGroup">Começar pelos mistérios</a><a class="app-action-secondary" href="#biblioteca-catolica">Consultar a biblioteca</a></div>
+</div>
+</section><div class="header-tools"><div class="search-bar-wrapper">
 <div class="search-bar" id="mainSearchBar">
-<input aria-label="Pesquisar no site" id="searchInput" placeholder="Buscar orações, terços, mistérios..." type="text"/>
+<input aria-describedby="searchHelp" aria-label="Pesquisar no site" id="searchInput" placeholder="Buscar oração, terço, mistério ou categoria" type="text"/>
 <button aria-label="Executar busca" id="searchButton">Buscar</button>
-</div>
-</div>
-<div class="header-actions-wrapper">
+</div><small class="search-help" id="searchHelp">A busca procura títulos das orações e categorias desta página.</small>
+<p aria-atomic="true" aria-live="polite" class="search-status" id="searchStatus" role="status"></p>
+</div><div class="header-actions-wrapper">
 <div id="radio-player-container">
 <audio id="catholicRadio" playsinline="" preload="none"></audio>
-<button aria-label="Tocar ou pausar Rádio Católica" id="radio-player-button">▶</button>
-<span id="radio-status">Rádio Católica</span>
+<button aria-label="Tocar ou pausar Rádio Católica" aria-pressed="false" id="radio-player-button" type="button">▶</button>
+<span aria-live="polite" id="radio-status" role="status">Rádio Católica</span>
 </div>
 <!-- Botões de autenticação e feedback -->
 <div class="header-auth-buttons">
@@ -45,42 +52,23 @@
                 💬
             </button>
 </div>
-</div>
-</header>
+</div></div></div></header>
 <main>
 <!-- Navegação de consulta inspirada em aplicativos, sem remover os conteúdos originais. -->
-<section aria-labelledby="welcomeTitle" class="app-welcome">
-<div class="app-welcome-copy">
-<span class="app-overline">Reze, conheça e medite</span>
-<h2 id="welcomeTitle">Sua fé, em cada momento do dia</h2>
-<p>Encontre suas orações, aprofunde a fé e consulte documentos da Igreja em um só lugar, no seu ritmo.</p>
-<div class="app-welcome-actions"><a href="#devoesContainer">Começar a rezar</a><a class="app-action-secondary" href="#biblioteca-catolica">Explorar a biblioteca</a></div>
-</div>
-<div aria-hidden="true" class="app-welcome-symbol">✞</div>
-</section>
-<nav aria-label="Acesso rápido às seções" class="app-quick-nav">
-<a href="#misteriosContainer"><span aria-hidden="true">✧</span><strong>Mistérios</strong><small>Medite o Terço</small></a>
-<a href="#devoesContainer"><span aria-hidden="true">✝</span><strong>Orações</strong><small>Terços e devoções</small></a>
-<a href="#biblioteca-catolica"><span aria-hidden="true">▤</span><strong>Biblioteca</strong><small>Documentos e fé</small></a>
-<a href="#vida-diaria"><span aria-hidden="true">☀</span><strong>O dia</strong><small>Liturgia e oração</small></a>
-</nav>
-<section aria-labelledby="dailyTitle" class="app-daily" id="vida-diaria">
-<div class="app-section-intro"><div><span class="app-overline">Um encontro diário</span><h2 id="dailyTitle">Para rezar e refletir</h2></div><p>Os conteúdos atualizados abrem no Portal Homilias, uma fonte externa.</p></div>
-<div class="app-daily-grid">
-<a href="https://homilias.com.br/liturgia-diaria/" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">✦</span><span><strong>Liturgia do dia</strong><small>Leituras e calendário · Portal Homilias</small></span><b aria-hidden="true">↗</b></a>
-<a href="https://homilias.com.br/evangelho-do-dia/" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">✝</span><span><strong>Evangelho e homilia</strong><small>Reflexão e santo do dia · Portal Homilias</small></span><b aria-hidden="true">↗</b></a>
+
+<nav aria-label="Acesso rápido às seções" class="app-quick-nav"><a href="#misteriosGroup"><span aria-hidden="true">✧</span><strong>Mistérios do Terço</strong><small>Comece por aqui</small></a><a href="#biblioteca-catolica"><span aria-hidden="true">▤</span><strong>Biblioteca Católica</strong><small>Documentos e consulta</small></a></nav>
+<details class="app-daily secondary-disclosure" id="vida-diaria"><summary><strong id="dailyTitle">Para rezar e refletir</strong><small>Liturgia e conteúdos diários de fonte externa</small></summary><div class="app-daily-grid">
+<button aria-haspopup="dialog" aria-label="Abrir Liturgia diária atualizada do Portal Homilias" class="daily-embed-trigger" data-modal-target="modalDailyLiturgy" type="button"><span aria-hidden="true">✦</span><span><strong>Liturgia do dia</strong><small>Leituras e calendário · Portal Homilias</small></span><b aria-hidden="true">↗</b></button>
+<button aria-haspopup="dialog" aria-label="Abrir Evangelho e homilia atualizados do Portal Homilias" class="daily-embed-trigger" data-modal-target="modalDailyGospel" type="button"><span aria-hidden="true">✝</span><span><strong>Evangelho e homilia</strong><small>Reflexão e santo do dia · Portal Homilias</small></span><b aria-hidden="true">↗</b></button>
 <a href="#localToolsTitle"><span aria-hidden="true">♡</span><span><strong>Minha oração</strong><small>Áudio e progresso no seu aparelho</small></span><b aria-hidden="true">↓</b></a>
-</div>
-</section>
-<div class="section-header-title">Santos Mistérios do Terço</div>
-<div class="container-cards" id="misteriosContainer">
+</div></details>
+<details class="prayer-category" id="misteriosGroup" open=""><summary><span aria-level="2" class="prayer-category-name" role="heading">Santos Mistérios do Terço</span><span class="prayer-category-count">4 roteiros</span></summary><p class="prayer-category-description">Os quatro grupos de mistérios para meditar o Rosário.</p><div class="container-cards" id="misteriosContainer">
 <button class="botao-misterio" data-modal-target="modalGozosos">Mistérios Gozosos</button>
 <button class="botao-misterio" data-modal-target="modalDolorosos">Mistérios Dolorosos</button>
 <button class="botao-misterio" data-modal-target="modalGloriosos">Mistérios Gloriosos</button>
 <button class="botao-misterio" data-modal-target="modalLuminosos">Mistérios Luminosos</button>
-</div>
-<div class="section-header-title">Devoções Principais &amp; Quaresma Sagrada</div>
-<div class="container-cards" id="devoesContainer">
+</div></details>
+<details class="prayer-category" id="devoesGroup"><summary><span aria-level="2" class="prayer-category-name" role="heading">Orações e devoções</span><span class="prayer-category-count">9 opções</span></summary><p class="prayer-category-description">Orações e roteiros de devoção; as propostas particulares são indicadas como opcionais.</p><div class="container-cards" id="devoesContainer">
 <button class="botao-secao btn-destaque-jesus" data-modal-target="modalQuaresmaJesus">✝ Quaresma de Jesus — 40 dias com o Evangelho ✝</button>
 <button class="botao-secao btn-destaque-arcanjo" data-modal-target="modalQuaresmaSaoMiguel">⚔ Quaresma &amp; Rosário de São Miguel ⚔</button>
 <button class="botao-secao" data-modal-target="modalBonfim">Consagração ao Senhor do Bonfim</button>
@@ -88,9 +76,8 @@
 <button class="botao-secao" data-modal-target="modalPrincipaisOracoes">Principais Orações Católicas</button>
 <button class="botao-secao" data-modal-target="modalConsagracaoDeus">Consagração a Deus</button>
 <button class="botao-secao" data-modal-target="modalOracaoTodoPoderoso">Oração a Deus Todo Poderoso</button>
-<button class="botao-secao" data-modal-target="modalRoteirosTercoBiblicos">28 roteiros bíblicos opcionais para rezar o terço</button></div>
-<div class="section-header-title">Variados Terços de Poder &amp; Graça</div>
-<div class="container-cards" id="tercosContainer">
+<button class="botao-secao" data-modal-target="modalRoteirosTercoBiblicos">28 roteiros bíblicos opcionais para rezar o terço</button><button class="botao-secao" data-modal-target="modalOracoesAutorais">12 orações devocionais originais</button></div></details>
+<details class="prayer-category" id="tercosGroup"><summary><span aria-level="2" class="prayer-category-name" role="heading">Terços e outras devoções</span><span class="prayer-category-count">22 opções</span></summary><p class="prayer-category-description">Outros terços e orações do acervo.</p><div class="container-cards" id="tercosContainer">
 <button class="botao-secao" data-modal-target="modalMisericordia">Terço da Divina Misericórdia</button>
 <button class="botao-secao" data-modal-target="modalSantasChagas">Terço das Santas Chagas</button>
 <button class="botao-secao" data-modal-target="modalSangueCristo">Terço do Preciosíssimo Sangue</button>
@@ -113,20 +100,18 @@
 <button class="botao-secao" data-modal-target="modalAlmas">Terço pelas Almas do Purgatório</button>
 <button class="botao-secao" data-modal-target="modalSantoExpedito">Terço de Santo Expedito</button>
 <button class="botao-secao" data-modal-target="modalSantaTeresinha">Terço de Santa Teresinha</button>
-<button class="botao-secao" data-modal-target="modalOracoesAutorais">12 orações devocionais originais</button></div>
-<div class="section-header-title">Palavras Sagradas de Cristo Explicadas</div>
-<div class="container-cards" id="palavrasContainer">
+</div></details>
+<details class="prayer-category" id="palavrasGroup"><summary><span aria-level="2" class="prayer-category-name" role="heading">Palavras Sagradas de Cristo Explicadas</span><span class="prayer-category-count">6 temas</span></summary><p class="prayer-category-description">Meditações sobre palavras e passagens dos Evangelhos.</p><div class="container-cards" id="palavrasContainer">
 <button class="botao-secao" data-modal-target="modalCristoMontanha">As Bem-Aventuranças (Mt 5)</button>
 <button class="botao-secao" data-modal-target="modalCristoAmor">O Mandamento Novo do Amor (Jo 13)</button>
 <button class="botao-secao" data-modal-target="modalCristoVideira">A Videira Verdadeira (Jo 15)</button>
 <button class="botao-secao" data-modal-target="modalCristoBomPastor">O Bom Pastor que Dá a Vida (Jo 10)</button>
 <button class="botao-secao" data-modal-target="modalCristoPerdaoCruz">As Sete Palavras da Cruz</button>
 <button class="botao-secao" data-modal-target="modalCristoEnvio">A Grande Comissão Missionária (Mt 28)</button>
-</div>
-<div class="section-header-title">Prática Cristã Cotidiana &amp; Doutrina</div>
-<div class="container-cards" id="praticaContainer">
-<button class="botao-secao" data-modal-target="modalOQueFazer">O Que o Católico DEVE Fazer</button>
-<button class="botao-secao" data-modal-target="modalOQueNaoFazer">O Que o Católico NÃO DEVE Fazer</button>
+</div></details>
+<details class="prayer-category" id="praticaGroup"><summary><span aria-level="2" class="prayer-category-name" role="heading">Prática cristã e formação</span><span class="prayer-category-count">11 materiais</span></summary><p class="prayer-category-description">Materiais para oração, prática cristã e formação.</p><div class="container-cards" id="praticaContainer">
+<button class="botao-secao" data-modal-target="modalOQueFazer">Preceitos e práticas cristãs</button>
+<button class="botao-secao" data-modal-target="modalOQueNaoFazer">Orientações e cautelas cristãs</button>
 <button class="botao-secao" data-modal-target="modalViaSacra">Via-Sacra Completa (14 Estações)</button>
 <button class="botao-secao" data-modal-target="modalConsagracaoNossaSenhora">Consagração a Nossa Senhora</button>
 <button class="botao-secao" data-modal-target="modalBomCristao">Como ser um bom Cristão na prática!</button>
@@ -136,16 +121,15 @@
 <button class="botao-secao" data-modal-target="modalDeusPoderoso">Perspectiva Bíblica de Deus Todo-Poderoso</button>
 <button class="botao-secao" data-modal-target="modalInclusao">O Acolhimento na Fé</button>
 <button class="botao-secao" data-modal-target="modalOracoesEssenciais">Orações Essenciais para o Católico</button>
-</div>
+</div></details>
 <!-- Nova Seção: Documentos da Igreja Católica -->
-<div class="section-header-title">Documentos Oficiais da Igreja</div>
-<div class="container-cards" id="documentosContainer">
+<details class="prayer-category" id="documentosGroup"><summary><span aria-level="2" class="prayer-category-name" role="heading">Documentos Oficiais da Igreja</span><span class="prayer-category-count">5 categorias</span></summary><p class="prayer-category-description">Atalhos de consulta; os documentos externos abrem nas fontes publicadoras.</p><div class="container-cards" id="documentosContainer">
 <button class="botao-secao" data-modal-target="modalEnciclicas">Encíclicas</button>
 <button class="botao-secao" data-modal-target="modalExortacoes">Exortações Apostólicas</button>
 <button class="botao-secao" data-modal-target="modalConstituicoes">Constituições Apostólicas</button>
 <button class="botao-secao" data-modal-target="modalMotuProprio">Motu Próprio</button>
 <button class="botao-secao" data-modal-target="modalBulasBreves">Bulas e Breves</button>
-</div>
+</div></details>
 <section aria-labelledby="libraryTitle" class="church-library" id="biblioteca-catolica">
 <div class="library-heading">
 <p class="library-eyebrow">Consulta e formação</p>
@@ -342,7 +326,7 @@
 </div>
 </section>
 </main>
-<footer>
+<div aria-labelledby="modalDailyLiturgyTitle" aria-modal="true" class="modal daily-source-modal" data-daily-dialog="true" id="modalDailyLiturgy" role="dialog"><div class="modal-content daily-source-content" tabindex="-1"><button aria-label="Fechar janela" class="close-button" type="button">×</button><h2 id="modalDailyLiturgyTitle">Liturgia diária do dia</h2><p aria-live="polite" class="daily-content-date" data-daily-date="true" role="status">Confira a data na fonte externa antes de ler.</p><div aria-live="polite" class="daily-metadata" data-daily-metadata="true" role="status">Aguardando consulta às referências do dia.</div><p class="daily-source-note">Referências obtidas de uma API independente que consulta a CNBB. Para ler os textos completos e, no caso do Evangelho, a homilia, use o Portal Homilias, uma fonte externa independente. Confirme a data e o calendário da sua comunidade.</p><a class="daily-source-fallback" href="https://homilias.com.br/liturgia-diaria/" rel="noopener noreferrer" target="_blank">Abrir liturgia diária no Portal Homilias ↗</a><a class="daily-source-official" href="https://www.cnbb.org.br/liturgia-diaria/" rel="noopener noreferrer" target="_blank">Consultar liturgia na CNBB ↗</a></div></div><div aria-labelledby="modalDailyGospelTitle" aria-modal="true" class="modal daily-source-modal" data-daily-dialog="true" id="modalDailyGospel" role="dialog"><div class="modal-content daily-source-content" tabindex="-1"><button aria-label="Fechar janela" class="close-button" type="button">×</button><h2 id="modalDailyGospelTitle">Evangelho e homilia do dia</h2><p aria-live="polite" class="daily-content-date" data-daily-date="true" role="status">Confira a data na fonte externa antes de ler.</p><div aria-live="polite" class="daily-metadata" data-daily-metadata="true" role="status">Aguardando consulta às referências do dia.</div><p class="daily-source-note">Referências obtidas de uma API independente que consulta a CNBB. Para ler o Evangelho e a homilia, consulte a página diária do Evangelho no Portal Homilias e confirme a data e o calendário da sua comunidade.</p><a class="daily-source-fallback" href="https://homilias.com.br/evangelho-do-dia/" rel="noopener noreferrer" target="_blank">Abrir Evangelho do dia no Portal Homilias ↗</a><a class="daily-source-official" href="https://www.cnbb.org.br/liturgia-diaria/" rel="noopener noreferrer" target="_blank">Consultar liturgia na CNBB ↗</a></div></div><footer>
 <p class="quote">“Quem reza com adoração e joelhos no chão, transforma o céu em altar.”</p>
 <div class="footer-links">
 <a href="#modalBomCristao" onclick="abrirModalPorId('modalBomCristao'); return false;">Disciplina</a> |
@@ -365,11 +349,11 @@
 <!-- Quaresma de Jesus: itinerário de 40 dias, separado da devoção a São Miguel -->
 <div aria-labelledby="titleQuaresmaJesus" aria-modal="true" class="modal" id="modalQuaresmaJesus" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
 <h2 id="titleQuaresmaJesus">Quaresma de Jesus — 40 dias com o Evangelho</h2>
 <div class="quaresma-step"><h4>Aviso sobre as datas</h4><p>Viva este roteiro durante a Quaresma litúrgica, nas datas estabelecidas pela Igreja a cada ano. O período começa na Quarta-feira de Cinzas e termina antes da Missa da Ceia do Senhor; consulte o calendário da sua diocese ou paróquia.</p></div>
 <div class="modal-lead"><strong>Roteiro devocional para oração pessoal.</strong> Inspirado nos quarenta dias de Jesus no deserto e em seu caminho de fidelidade ao Pai (<a class="link-leitura-biblia" href="https://www.bibliaonline.com.br/acf/mt/4/1-11" rel="noopener noreferrer" target="_blank">Mt 4,1-11</a>; <a class="link-leitura-biblia" href="https://www.bibliaonline.com.br/acf/mc/1/12-13" rel="noopener noreferrer" target="_blank">Mc 1,12-13</a>; <a class="link-leitura-biblia" href="https://www.bibliaonline.com.br/acf/lc/4/1-13" rel="noopener noreferrer" target="_blank">Lc 4,1-13</a>). O Catecismo da Igreja Católica relaciona o jejum, a oração e a esmola à conversão cristã (§1434) e a Quaresma ao mistério de Jesus no deserto (§§538–540). Este roteiro é uma proposta do site, não uma devoção oficial aprovada nem obrigação universal. <a href="https://www.vatican.va/archive/cathechism_po/index_new/p1s2cap2_422-682_po.html" rel="noopener noreferrer" target="_blank">Catecismo: Jesus no deserto</a> · <a href="https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1420-1532_po.html" rel="noopener noreferrer" target="_blank">Catecismo: penitência cristã</a>.</div>
-<div class="quaresma-step"><h4>Como viver este roteiro</h4><p>Este itinerário de 40 meditações foi preparado para acompanhar especialmente a Quaresma do calendário litúrgico da Igreja; não substitui a liturgia, a Missa, os sacramentos ou a orientação pastoral.</p><p>Os três pilares tradicionais são <strong>oração, jejum e esmola/caridade</strong>: aprofunde a oração e a leitura bíblica; escolha uma penitência prudente; e faça uma obra concreta de misericórdia. Viva os propósitos com discrição e liberdade, sem comparação ou pressão.</p><p>Na Quaresma, muitas pessoas também procuram o Sacramento da Reconciliação e participam da Missa com maior frequência. Isso é um convite pastoral, não uma promessa automática nem motivo para constranger alguém. Para as regras de jejum e abstinência, siga as orientações atuais da Igreja e da sua comunidade; saúde e segurança vêm primeiro.</p><p>Leitura complementar: <a href="https://bibliotecacatolica.com.br/blog/espiritualidade/como-viver-bem-a-quaresma/" rel="noopener noreferrer" target="_blank">Como viver bem a Quaresma — Biblioteca Católica</a>.</p></div>
+<div class="quaresma-step"><h4>Como viver este roteiro</h4><p>Este itinerário de 40 meditações foi preparado para acompanhar especialmente a Quaresma do calendário litúrgico da Igreja; não substitui a liturgia, a Missa, os sacramentos ou a orientação pastoral.</p><p><strong>Sobre a sequência: </strong>os quarenta itens formam um itinerário temático de oração, não um calendário que atribua cada acontecimento bíblico a uma data litúrgica. As últimas meditações contemplam a Ressurreição: quem escolher rezar uma por dia durante a Quaresma pode meditá-las em esperança pascal, sem substituir nem antecipar as celebrações da Igreja; também pode rezá-las no Tempo Pascal.</p><p>Os três pilares tradicionais são <strong>oração, jejum e esmola/caridade</strong>: aprofunde a oração e a leitura bíblica; escolha uma penitência prudente; e faça uma obra concreta de misericórdia. Viva os propósitos com discrição e liberdade, sem comparação ou pressão.</p><p>Na Quaresma, muitas pessoas também procuram o Sacramento da Reconciliação e participam da Missa com maior frequência. Isso é um convite pastoral, não uma promessa automática nem motivo para constranger alguém. Para as regras de jejum e abstinência, siga as orientações atuais da Igreja e da sua comunidade; saúde e segurança vêm primeiro.</p><p>Leitura complementar: <a href="https://bibliotecacatolica.com.br/blog/espiritualidade/como-viver-bem-a-quaresma/" rel="noopener noreferrer" target="_blank">Como viver bem a Quaresma — Biblioteca Católica</a>.</p></div>
 <div class="quaresma-step"><h4>Viver a Quaresma da Igreja</h4><p>Este roteiro foi pensado para ser vivido especialmente durante a Quaresma litúrgica da Igreja — tempo em que a Igreja se une ao mistério de Jesus no deserto e se prepara para a Páscoa (Catecismo, § 540). Nesse período, intensifique a oração, a penitência prudente e a caridade, em comunhão com a Igreja.</p><p>A Quaresma também é um tempo oportuno para buscar o Sacramento da Reconciliação. Quem tem consciência de pecado grave deve confessar-se antes de receber a Comunhão (Catecismo, § 1385). Para os demais, a Confissão continua sendo um caminho valioso de conversão. Prepare-se para a Comunhão pascal conforme a disposição ensinada pela Igreja.</p><p><a href="https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1210-1419_po.html" rel="noopener noreferrer" target="_blank">Consultar o Catecismo, § 1385</a>.</p></div>
 <div class="quaresma-step"><h4>Rosário na madrugada — penitência opcional</h4><p>Quem quiser e puder pode rezar diariamente o Rosário na madrugada como propósito pessoal, meditando os mistérios do dia. Essa prática não é obrigação da Igreja nem condição para viver bem a Quaresma. Se o horário prejudicar o sono, a saúde, os estudos, o trabalho, a segurança ou as responsabilidades familiares, reze em outro momento ou escolha outra forma de oração. Crianças e adolescentes não devem sacrificar descanso sem o cuidado e a orientação de seus responsáveis.</p></div>
 <div class="quaresma-step"><h4>Penitência segura para todos</h4><p>As propostas deste roteiro são voluntárias. Não recomendamos jejuns alimentares para crianças e adolescentes, nem para pessoas doentes, grávidas ou com condições de saúde sem orientação responsável. A penitência deve favorecer a conversão e a caridade, nunca causar dano, medo ou culpa. A oração não exige expor dados pessoais nem aceitar violência.</p></div>
@@ -419,7 +403,7 @@
 <!-- Quaresma & Rosário de São Miguel -->
 <div aria-labelledby="titleSaoMiguel" aria-modal="true" class="modal" id="modalQuaresmaSaoMiguel" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
 <h2 id="titleSaoMiguel">Quaresma &amp; Rosário de São Miguel Arcanjo</h2>
 <div class="quaresma-step"><h4>Aviso sobre as datas</h4><p>Esta devoção privada é tradicionalmente rezada de 15 de agosto a 29 de setembro, festa dos Santos Arcanjos. Ela não é um tempo litúrgico oficial nem uma obrigação universal.</p></div>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
@@ -515,10 +499,10 @@
 </div>
 </div>
 <!-- Livrinho do Santo Terço & Ladainha Lauretana -->
-<div aria-modal="true" class="modal" id="modalRosarioCompleto" role="dialog">
+<div aria-labelledby="dialog-title-modalRosarioCompleto" aria-modal="true" class="modal" id="modalRosarioCompleto" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Livrinho do Santo Terço &amp; Ladainha Lauretana</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalRosarioCompleto">Livrinho do Santo Terço &amp; Ladainha Lauretana</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <div class="modal-lead">
 <strong>Guia Completo de Oração, Meditação e Devoção Mariana:</strong> <em>“Maria, Mãe de Jesus, rogai por nós.”</em> Roteiro completo, fundamentos bíblicos, orações e a Santa Ladainha.
@@ -662,10 +646,10 @@
 </div>
 </div>
 <!-- Mistérios Gozosos -->
-<div aria-modal="true" class="modal" id="modalGozosos" role="dialog">
+<div aria-labelledby="dialog-title-modalGozosos" aria-modal="true" class="modal" id="modalGozosos" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Mistérios Gozosos (da Alegria)</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalGozosos">Mistérios Gozosos (da Alegria)</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Os Mistérios Gozosos são meditados às <strong>segundas-feiras e sábados</strong>, conduzindo-nos a contemplar a Encarnação e infância do Senhor Jesus.</p>
 <div class="quaresma-step">
@@ -709,10 +693,10 @@
 </div>
 </div>
 <!-- Mistérios Dolorosos -->
-<div aria-modal="true" class="modal" id="modalDolorosos" role="dialog">
+<div aria-labelledby="dialog-title-modalDolorosos" aria-modal="true" class="modal" id="modalDolorosos" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Mistérios Dolorosos (da Dor)</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalDolorosos">Mistérios Dolorosos (da Dor)</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Os Mistérios Dolorosos são meditados às <strong>terças e sextas-feiras</strong>, convidando-nos a refletir na Paixão, Sofrimento e Morte Redentora de Cristo.</p>
 <div class="quaresma-step">
@@ -756,10 +740,10 @@
 </div>
 </div>
 <!-- Mistérios Gloriosos -->
-<div aria-modal="true" class="modal" id="modalGloriosos" role="dialog">
+<div aria-labelledby="dialog-title-modalGloriosos" aria-modal="true" class="modal" id="modalGloriosos" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Mistérios Gloriosos (da Glória)</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalGloriosos">Mistérios Gloriosos (da Glória)</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Os Mistérios Gloriosos são meditados às <strong>quartas-feiras e domingos</strong>, celebrando a vitória triunfal de Cristo sobre a morte e a exaltação da Mãe de Deus.</p>
 <div class="quaresma-step">
@@ -801,10 +785,10 @@
 </div>
 </div>
 <!-- Mistérios Luminosos -->
-<div aria-modal="true" class="modal" id="modalLuminosos" role="dialog">
+<div aria-labelledby="dialog-title-modalLuminosos" aria-modal="true" class="modal" id="modalLuminosos" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Mistérios Luminosos (da Luz)</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalLuminosos">Mistérios Luminosos (da Luz)</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Os Mistérios Luminosos são meditados às <strong>quintas-feiras</strong>, instituídos por São João Paulo II para contemplarmos a vida pública e a luz salvífica de Jesus Cristo.</p>
 <div class="quaresma-step">
@@ -846,10 +830,10 @@
 </div>
 </div>
 <!-- Terço da Divina Misericórdia -->
-<div aria-modal="true" class="modal" id="modalMisericordia" role="dialog">
+<div aria-labelledby="dialog-title-modalMisericordia" aria-modal="true" class="modal" id="modalMisericordia" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço da Divina Misericórdia</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalMisericordia">Terço da Divina Misericórdia</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Revelado por Jesus a Santa Faustina Kowalska: <em>"Pela recitação deste terço agrada-me conceder tudo o que me pedirem."</em> Reze preferencialmente às 15:00 horas (Hora da Misericórdia).</p>
 <div class="quaresma-step">
@@ -871,10 +855,10 @@
 </div>
 </div>
 <!-- Terço das Santas Chagas -->
-<div aria-modal="true" class="modal" id="modalSantasChagas" role="dialog">
+<div aria-labelledby="dialog-title-modalSantasChagas" aria-modal="true" class="modal" id="modalSantasChagas" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço das Santas Chagas de Jesus</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalSantasChagas">Terço das Santas Chagas de Jesus</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Devoção sublime de cura, libertação e reparação ensinada por Nosso Senhor à Irmã Maria Marta Chambon.</p>
 <div class="quaresma-step">
@@ -892,10 +876,10 @@
 </div>
 </div>
 <!-- Terço do Preciosíssimo Sangue -->
-<div aria-modal="true" class="modal" id="modalSangueCristo" role="dialog">
+<div aria-labelledby="dialog-title-modalSangueCristo" aria-modal="true" class="modal" id="modalSangueCristo" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço do Preciosíssimo Sangue de Jesus</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalSangueCristo">Terço do Preciosíssimo Sangue de Jesus</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Arma de combate e proteção contra todas as investidas das trevas e purificação da alma.</p>
 <div class="quaresma-step">
@@ -908,10 +892,10 @@
 </div>
 </div>
 <!-- Terço das Lágrimas de Nossa Senhora -->
-<div aria-modal="true" class="modal" id="modalLagrimas" role="dialog">
+<div aria-labelledby="dialog-title-modalLagrimas" aria-modal="true" class="modal" id="modalLagrimas" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço das Lágrimas de Nossa Senhora</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalLagrimas">Terço das Lágrimas de Nossa Senhora</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Revelado por Nossa Senhora das Lágrimas à Irmã Amália de Jesus Flagelado em Campinas/SP (Coroa de 7 grupos de 7 contas = 49 contas).</p>
 <div class="quaresma-step">
@@ -930,10 +914,10 @@
 </div>
 </div>
 <!-- Terço do Sagrado Coração de Jesus -->
-<div aria-modal="true" class="modal" id="modalSagradoCoracao" role="dialog">
+<div aria-labelledby="dialog-title-modalSagradoCoracao" aria-modal="true" class="modal" id="modalSagradoCoracao" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço do Sagrado Coração de Jesus</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalSagradoCoracao">Terço do Sagrado Coração de Jesus</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Inesgotável manancial de amor, abrigo seguro e reparação ao Coração trespassado de Jesus Cristo.</p>
 <div class="quaresma-step">
@@ -952,10 +936,10 @@
 </div>
 </div>
 <!-- Terço de São Bento -->
-<div aria-modal="true" class="modal" id="modalSaoBento" role="dialog">
+<div aria-labelledby="dialog-title-modalSaoBento" aria-modal="true" class="modal" id="modalSaoBento" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço &amp; Oração de São Bento</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalSaoBento">Terço &amp; Oração de São Bento</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Escudo e arma invencível de libertação e vitória contra o mal e todas as tentações.</p>
 <div class="quaresma-step">
@@ -973,10 +957,10 @@
 </div>
 </div>
 <!-- Terço de Nossa Senhora Desatadora dos Nós -->
-<div aria-modal="true" class="modal" id="modalDesatadora" role="dialog">
+<div aria-labelledby="dialog-title-modalDesatadora" aria-modal="true" class="modal" id="modalDesatadora" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço de Nossa Senhora Desatadora dos Nós</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalDesatadora">Terço de Nossa Senhora Desatadora dos Nós</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Para desatar os nós do pecado, aflições financeiras, vícios, enfermidades e discórdias familiares.</p>
 <div class="quaresma-step">
@@ -995,10 +979,10 @@
 </div>
 </div>
 <!-- Terço de São José -->
-<div aria-modal="true" class="modal" id="modalSaoJose" role="dialog">
+<div aria-labelledby="dialog-title-modalSaoJose" aria-modal="true" class="modal" id="modalSaoJose" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço de São José (Terror dos Demônios)</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalSaoJose">Terço de São José (Terror dos Demônios)</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Para alcançar a providência no trabalho, pureza, paz doméstica, fidelidade e o consolo na hora da morte.</p>
 <div class="quaresma-step">
@@ -1016,10 +1000,10 @@
 </div>
 </div>
 <!-- Terço de São Rafael Arcanjo -->
-<div aria-modal="true" class="modal" id="modalSaoRafael" role="dialog">
+<div aria-labelledby="dialog-title-modalSaoRafael" aria-modal="true" class="modal" id="modalSaoRafael" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço de São Rafael Arcanjo (Medicina de Deus)</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalSaoRafael">Terço de São Rafael Arcanjo (Medicina de Deus)</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Para cura de enfermidades do corpo e da alma, proteção em viagens e santificação das famílias.</p>
 <div class="quaresma-step">
@@ -1032,10 +1016,10 @@
 </div>
 </div>
 <!-- Terço de São Gabriel Arcanjo -->
-<div aria-modal="true" class="modal" id="modalSaoGabriel" role="dialog">
+<div aria-labelledby="dialog-title-modalSaoGabriel" aria-modal="true" class="modal" id="modalSaoGabriel" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço de São Gabriel Arcanjo (Mensageiro da Graça)</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalSaoGabriel">Terço de São Gabriel Arcanjo (Mensageiro da Graça)</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Para discernimento vocacional, fidelidade à Palavra de Deus e boas notícias na vida cristã.</p>
 <div class="quaresma-step">
@@ -1048,10 +1032,10 @@
 </div>
 </div>
 <!-- Terço de Santa Rita de Cássia -->
-<div aria-modal="true" class="modal" id="modalSantaRita" role="dialog">
+<div aria-labelledby="dialog-title-modalSantaRita" aria-modal="true" class="modal" id="modalSantaRita" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço de Santa Rita de Cássia (Das Causas Impossíveis)</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalSantaRita">Terço de Santa Rita de Cássia (Das Causas Impossíveis)</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Refúgio nas causas desesperadas, restauração matrimonial e conversão dos lares.</p>
 <div class="quaresma-step">
@@ -1064,10 +1048,10 @@
 </div>
 </div>
 <!-- Terço de Santo Antônio -->
-<div aria-modal="true" class="modal" id="modalSantoAntonio" role="dialog">
+<div aria-labelledby="dialog-title-modalSantoAntonio" aria-modal="true" class="modal" id="modalSantoAntonio" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço de Santo Antônio de Pádua</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalSantoAntonio">Terço de Santo Antônio de Pádua</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Para recuperar a graça perdida, proteção aos pobres e amor abrasado pela Palavra de Deus.</p>
 <div class="quaresma-step">
@@ -1080,10 +1064,10 @@
 </div>
 </div>
 <!-- Terço de Nossa Senhora do Carmo -->
-<div aria-modal="true" class="modal" id="modalNossaSenhoraCarmo" role="dialog">
+<div aria-labelledby="dialog-title-modalNossaSenhoraCarmo" aria-modal="true" class="modal" id="modalNossaSenhoraCarmo" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço de Nossa Senhora do Monte Carmelo</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalNossaSenhoraCarmo">Terço de Nossa Senhora do Monte Carmelo</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Devoção ligada ao Santo Escapulário, escudo nas batalhas espirituais e alívio do Purgatório.</p>
 <div class="quaresma-step">
@@ -1096,10 +1080,10 @@
 </div>
 </div>
 <!-- Terço de Nossa Senhora de Fátima -->
-<div aria-modal="true" class="modal" id="modalNossaSenhoraFatima" role="dialog">
+<div aria-labelledby="dialog-title-modalNossaSenhoraFatima" aria-modal="true" class="modal" id="modalNossaSenhoraFatima" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço de Nossa Senhora de Fátima</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalNossaSenhoraFatima">Terço de Nossa Senhora de Fátima</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Em reparação ao Imaculado Coração de Maria e pela conversão dos pecadores.</p>
 <div class="quaresma-step">
@@ -1112,10 +1096,10 @@
 </div>
 </div>
 <!-- Terço do Menino Jesus de Praga -->
-<div aria-modal="true" class="modal" id="modalMeninoJesus" role="dialog">
+<div aria-labelledby="dialog-title-modalMeninoJesus" aria-modal="true" class="modal" id="modalMeninoJesus" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço do Menino Jesus de Praga</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalMeninoJesus">Terço do Menino Jesus de Praga</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p><em>"Quanto mais me honrardes, tanto mais vos favorecerei."</em> Devoção de infância espiritual e bênçãos materiais e espirituais.</p>
 <div class="quaresma-step">
@@ -1129,10 +1113,10 @@
 </div>
 </div>
 <!-- Terço de São Judas Tadeu -->
-<div aria-modal="true" class="modal" id="modalSaoJudas" role="dialog">
+<div aria-labelledby="dialog-title-modalSaoJudas" aria-modal="true" class="modal" id="modalSaoJudas" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço de São Judas Tadeu (Causas Desesperadas)</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalSaoJudas">Terço de São Judas Tadeu (Causas Desesperadas)</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Auxílio poderoso nas causas aflitas, desenganadas e quase sem solução.</p>
 <div class="quaresma-step">
@@ -1145,10 +1129,10 @@
 </div>
 </div>
 <!-- Terço de Santa Luzia -->
-<div aria-modal="true" class="modal" id="modalSantaLuzia" role="dialog">
+<div aria-labelledby="dialog-title-modalSantaLuzia" aria-modal="true" class="modal" id="modalSantaLuzia" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço de Santa Luzia (Protetora dos Olhos)</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalSantaLuzia">Terço de Santa Luzia (Protetora dos Olhos)</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Para proteção da visão física e preservação da pureza da visão espiritual contra as trevas.</p>
 <div class="quaresma-step">
@@ -1161,10 +1145,10 @@
 </div>
 </div>
 <!-- Terço do Espírito Santo -->
-<div aria-modal="true" class="modal" id="modalEspiritoSanto" role="dialog">
+<div aria-labelledby="dialog-title-modalEspiritoSanto" aria-modal="true" class="modal" id="modalEspiritoSanto" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço dos 7 Dons do Espírito Santo</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalEspiritoSanto">Terço dos 7 Dons do Espírito Santo</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Para pedir a efusão dos 7 dons sagrados: Sabedoria, Entendimento, Conselho, Fortaleza, Ciência, Piedade e Temor de Deus.</p>
 <div class="quaresma-step">
@@ -1177,10 +1161,10 @@
 </div>
 </div>
 <!-- Terço da Libertação -->
-<div aria-modal="true" class="modal" id="modalLibertacao" role="dialog">
+<div aria-labelledby="dialog-title-modalLibertacao" aria-modal="true" class="modal" id="modalLibertacao" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço da Libertação em Jesus</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalLibertacao">Terço da Libertação em Jesus</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Baseado na Palavra: <em>"Se o Filho vos libertar, sereis verdadeiramente livres"</em> (Jo 8,36).</p>
 <div class="quaresma-step">
@@ -1193,10 +1177,10 @@
 </div>
 </div>
 <!-- Terço pelas Almas do Purgatório -->
-<div aria-modal="true" class="modal" id="modalAlmas" role="dialog">
+<div aria-labelledby="dialog-title-modalAlmas" aria-modal="true" class="modal" id="modalAlmas" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço pelas Almas do Purgatório</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalAlmas">Terço pelas Almas do Purgatório</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Ato supremo de caridade fraterna e sufrágio pelas almas benditas que aguardam a glória celeste.</p>
 <div class="quaresma-step">
@@ -1209,10 +1193,10 @@
 </div>
 </div>
 <!-- Terço de Santo Expedito -->
-<div aria-modal="true" class="modal" id="modalSantoExpedito" role="dialog">
+<div aria-labelledby="dialog-title-modalSantoExpedito" aria-modal="true" class="modal" id="modalSantoExpedito" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço de Santo Expedito (Causas Urgentes)</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalSantoExpedito">Terço de Santo Expedito (Causas Urgentes)</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Socorro pronto nas aflições desesperadas, nas batalhas contra o atraso espiritual e a procrastinação.</p>
 <div class="quaresma-step">
@@ -1230,10 +1214,10 @@
 </div>
 </div>
 <!-- Terço de Santa Teresinha -->
-<div aria-modal="true" class="modal" id="modalSantaTeresinha" role="dialog">
+<div aria-labelledby="dialog-title-modalSantaTeresinha" aria-modal="true" class="modal" id="modalSantaTeresinha" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Terço de Santa Teresinha do Menino Jesus (Das 24 Rosas)</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalSantaTeresinha">Terço de Santa Teresinha do Menino Jesus (Das 24 Rosas)</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>A "Pequena Via" do Amor e da Infância Espiritual: <em>"Passarei o meu Céu fazendo o bem sobre a terra. Farei cair uma chuva de rosas!"</em></p>
 <div class="quaresma-step">
@@ -1251,10 +1235,10 @@
 </div>
 </div>
 <!-- PALAVRAS DE CRISTO: As Bem-Aventuranças -->
-<div aria-modal="true" class="modal" id="modalCristoMontanha" role="dialog">
+<div aria-labelledby="dialog-title-modalCristoMontanha" aria-modal="true" class="modal" id="modalCristoMontanha" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>As Palavras de Cristo: O Sermão da Montanha</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalCristoMontanha">As Palavras de Cristo: O Sermão da Montanha</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <div class="modal-lead">
 <em>“Vendo Jesus as multidões, subiu ao monte e ensinava-lhes dizendo: Bem-aventurados os pobres de espírito, porque deles é o Reino dos Céus...”</em> (<a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/5/1-12" rel="noopener noreferrer" target="_blank">Mateus 5,1-12</a>)
@@ -1268,10 +1252,10 @@
 </div>
 </div>
 <!-- PALAVRAS DE CRISTO: O Mandamento Novo -->
-<div aria-modal="true" class="modal" id="modalCristoAmor" role="dialog">
+<div aria-labelledby="dialog-title-modalCristoAmor" aria-modal="true" class="modal" id="modalCristoAmor" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>O Mandamento Novo do Amor Fraterno</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalCristoAmor">O Mandamento Novo do Amor Fraterno</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <div class="modal-lead">
 <em>“Um novo mandamento vos dou: que vos ameis uns aos outros; assim como Eu vos amei, que também vos ameis uns aos outros. Nisto conhecerão todos que sois meus discípulos...”</em> (<a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/13/34-35" rel="noopener noreferrer" target="_blank">João 13,34-35</a>)
@@ -1284,10 +1268,10 @@
 </div>
 </div>
 <!-- PALAVRAS DE CRISTO: A Videira e os Ramos -->
-<div aria-modal="true" class="modal" id="modalCristoVideira" role="dialog">
+<div aria-labelledby="dialog-title-modalCristoVideira" aria-modal="true" class="modal" id="modalCristoVideira" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>A Videira e os Ramos: A Vida na Graça</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalCristoVideira">A Videira e os Ramos: A Vida na Graça</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <div class="modal-lead">
 <em>“Eu sou a videira, vós as varas; quem está em mim, e eu nele, esse dá muito fruto; porque sem Mim nada podeis fazer.”</em> (<a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/15/5" rel="noopener noreferrer" target="_blank">João 15,5</a>)
@@ -1300,10 +1284,10 @@
 </div>
 </div>
 <!-- PALAVRAS DE CRISTO: O Bom Pastor -->
-<div aria-modal="true" class="modal" id="modalCristoBomPastor" role="dialog">
+<div aria-labelledby="dialog-title-modalCristoBomPastor" aria-modal="true" class="modal" id="modalCristoBomPastor" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>O Bom Pastor: Segurança e Salvação</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalCristoBomPastor">O Bom Pastor: Segurança e Salvação</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <div class="modal-lead">
 <em>“Eu sou o Bom Pastor; o bom pastor dá a sua vida pelas ovelhas. As minhas ovelhas ouvem a minha voz, e Eu conheço-as, e elas me seguem...”</em> (<a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/10/11-14" rel="noopener noreferrer" target="_blank">João 10,11-14</a>)
@@ -1316,10 +1300,10 @@
 </div>
 </div>
 <!-- PALAVRAS DE CRISTO: Sete Palavras da Cruz -->
-<div aria-modal="true" class="modal" id="modalCristoPerdaoCruz" role="dialog">
+<div aria-labelledby="dialog-title-modalCristoPerdaoCruz" aria-modal="true" class="modal" id="modalCristoPerdaoCruz" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>As Sete Palavras de Cristo no Calvário</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalCristoPerdaoCruz">As Sete Palavras de Cristo no Calvário</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <div class="modal-lead">
             As últimas lições do Divino Mestre proclamadas no altar do Calvário: o testamento de amor e redenção universal.
@@ -1328,7 +1312,7 @@
 <ol>
 <li><strong>O Perdão:</strong> <em>“Pai, perdoa-lhes, porque não sabem o que fazem.”</em> (<a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/23/34" rel="noopener noreferrer" target="_blank">Lc 23,34</a>) — O amor de Cristo vence o ódio e oferece a justificação aos Seus carrascos.</li>
 <li><strong>A Salvação:</strong> <em>“Em verdade te digo que hoje estarás comigo no Paraíso.”</em> (<a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/23/43" rel="noopener noreferrer" target="_blank">Lc 23,43</a>) — A recompensa imediata ao arrependimento do Bom Ladrão.</li>
-<li><strong>A Maternidade:</strong> <em>“Mulher, eis aí o teu filho... Eis aí a tua mãe.”</em> (<a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/19/26-27" rel="noopener noreferrer" target="_blank">Jo 19,26-27</a>) — Maria é entregue como Mãe de toda a Igreja e da humanidade na pessoa de São João.</li>
+<li><strong>A Maternidade:</strong> <em>“Mulher, eis aí o teu filho... Eis aí a tua mãe.”</em> (<a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/19/26-27" rel="noopener noreferrer" target="_blank">Jo 19,26-27</a>) — Na interpretação tradicional da Igreja, Maria é acolhida como Mãe da Igreja na pessoa do discípulo. Consulte também o <a href="https://www.vatican.va/archive/cathechism_po/index_new/p1s2cap3_683-1065_po.html" rel="noopener noreferrer" target="_blank">Catecismo, §§ 963–975</a>.</li>
 <li><strong>O Abandono:</strong> <em>“Deus meu, Deus meu, por que me desamparaste?”</em> (<a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/27/46" rel="noopener noreferrer" target="_blank">Mt 27,46</a>) — Jesus experimenta o peso da solidão do pecado humano ao rezar o Salmo 22.</li>
 <li><strong>A Sede:</strong> <em>“Tenho sede!”</em> (<a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/19/28" rel="noopener noreferrer" target="_blank">Jo 19,28</a>) — A sede física e, acima de tudo, a sede ardente da salvação das almas.</li>
 <li><strong>A Vitória:</strong> <em>“Está consumado!”</em> (<a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/19/30" rel="noopener noreferrer" target="_blank">Jo 19,30</a>) — A obra redentora da salvação humana foi plenamente realizada.</li>
@@ -1338,56 +1322,52 @@
 </div>
 </div>
 <!-- PALAVRAS DE CRISTO: A Grande Comissão -->
-<div aria-modal="true" class="modal" id="modalCristoEnvio" role="dialog">
+<div aria-labelledby="dialog-title-modalCristoEnvio" aria-modal="true" class="modal" id="modalCristoEnvio" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>A Grande Comissão: Mandato Missionário</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalCristoEnvio">A Grande Comissão: Mandato Missionário</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <div class="modal-lead">
 <em>“É-me dado todo o poder no céu e na terra. Ide, portanto, fazei discípulos de todas as nações, batizando-os em nome do Pai, e do Filho, e do Espírito Santo...”</em> (<a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/28/18-20" rel="noopener noreferrer" target="_blank">Mateus 28,18-20</a>)
         </div>
 <div class="rezas-container">
 <h3>Explicação Detalhada e Teológica:</h3>
-<p><strong>1. A Autoridade Absoluta de Cristo:</strong> Jesus envia a Igreja com autoridade divina recebida do Pai, tornando o Sacramento do Batismo e o ensinamento da fé obrigatórios para a salvação eterna.</p>
+<p><strong>1. A missão da Igreja e o Batismo:</strong> Jesus envia a Igreja para ensinar e batizar. O Catecismo ensina que o Batismo é necessário à salvação para aqueles a quem o Evangelho foi anunciado e que podem pedir o Sacramento; também recorda que Deus não está limitado aos Sacramentos (§ 1257). <a href="https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1210-1419_po.html" rel="noopener noreferrer" target="_blank">Consultar o Catecismo, § 1257</a>.</p>
 <p><strong>2. A Promessa Perpétua da Presença:</strong> <em>“Eis que Eu estou convosco todos os dias, até a consumação dos séculos.”</em> A Igreja jamais será derrotada, pois Cristo habita permanentemente nela através da Sagrada Eucaristia e do Espírito Santo.</p>
 </div>
 </div>
 </div>
 <!-- PRÁTICA: O Que o Católico DEVE Fazer -->
-<div aria-modal="true" class="modal" id="modalOQueFazer" role="dialog">
+<div aria-labelledby="dialog-title-modalOQueFazer" aria-modal="true" class="modal" id="modalOQueFazer" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>O Que o Católico DEVE Fazer Constantemente</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalOQueFazer">Preceitos e práticas na vida cristã</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
-<div class="modal-lead">
-            Diretrizes práticas e espirituais para manter a alma no estado de Graça Santificante e crescer nas virtudes.
-        </div>
+<div class="modal-lead">A Igreja distingue os preceitos que obrigam os fiéis conforme as circunstâncias das práticas devocionais recomendadas. As orientações abaixo não substituem o Catecismo, o Direito Canônico nem o discernimento pastoral.</div>
 <div class="rezas-container">
 <ol>
-<li><strong>Santa Missa aos Domingos e Dias de Guarda:</strong> Participar ativamente e com devoção do Santo Sacrifício do Altar inteiro.</li>
-<li><strong>Confissão Sacramental Frequente:</strong> Buscar a reconciliação com um sacerdote sempre que houver pecado mortal, e regularmente por devoção.</li>
-<li><strong>Reza Diária do Santo Terço:</strong> Meditar ao menos 5 dezenas do Terço Mariano todos os dias, conforme os pedidos de Nossa Senhora em Fátima.</li>
-<li><strong>Leitura Orante da Sagrada Escritura:</strong> Alimentar a alma com os Evangelhos e a doutrina católica autêntica.</li>
+<li><strong>Santa Missa aos domingos e dias de preceito:</strong> Participar da Eucaristia conforme a obrigação da Igreja e as circunstâncias reconhecidas pelo Direito Canônico (<a href="https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap1_2083-2195_po.html" rel="noopener noreferrer" target="_blank">Catecismo, § 2181</a>).</li>
+<li><strong>Confissão sacramental:</strong> Quem tem consciência de pecado grave deve buscar a Confissão antes de comungar (<a href="https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1210-1419_po.html" rel="noopener noreferrer" target="_blank">Catecismo, § 1385</a>); a Confissão frequente também é recomendada como caminho de conversão.</li>
+<li><strong>Terço Mariano:</strong> É uma devoção recomendada para meditar a vida de Cristo; rezar diariamente cinco dezenas não é uma obrigação universal da Igreja. As referências a Fátima são parte de um contexto devocional, não um preceito canônico para todos.</li>
+<li><strong>Leitura orante da Sagrada Escritura:</strong> A Igreja incentiva os fiéis a lerem a Bíblia e a se alimentarem dos Evangelhos, com atenção ao contexto e ao ensinamento católico.</li>
 <li><strong>Obras de Misericórdia Corporais e Espirituais:</strong> Dar de comer a quem tem fome, vestir os nus, visitar doentes, aconselhar e rezar pelos vivos e falecidos.</li>
-<li><strong>Jejum e Penitência:</strong> Observar os preceitos de abstinência e penitência especialmente às sextas-feiras e no tempo da Quaresma.</li>
+<li><strong>Jejum e abstinência:</strong> Observe as normas da Igreja nos dias em que se aplicam à sua situação; outras penitências são escolhas pessoais e devem respeitar a saúde e a prudência.</li>
 <li><strong>Vigilância e Modéstia:</strong> Guardar os olhos, a mente e o coração com modéstia no vestir, no falar e no agir cotidiano.</li>
 </ol>
 </div>
 </div>
 </div>
 <!-- PRÁTICA: O Que o Católico NÃO DEVE Fazer -->
-<div aria-modal="true" class="modal" id="modalOQueNaoFazer" role="dialog">
+<div aria-labelledby="dialog-title-modalOQueNaoFazer" aria-modal="true" class="modal" id="modalOQueNaoFazer" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>O Que o Católico NÃO DEVE Fazer</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalOQueNaoFazer">Orientações e cautelas na vida cristã</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
-<div class="modal-lead">
-            Alertas solenes para proteger a alma contra o pecado mortal, o relativismo e as ciladas do inimigo.
-        </div>
+<div class="modal-lead">Reflexões sobre a fé católica, a consciência e o cuidado com o próximo. A avaliação de culpa pessoal exige considerar a consciência, o conhecimento e a liberdade; busque orientação pastoral em situações concretas.</div>
 <div class="rezas-container">
 <ol>
 <li><strong>Comungar em Pecado Mortal:</strong> Nunca se aproximar da Sagrada Comunhão sem antes confessar sacramentalmente os pecados graves (sacrilégio, 1Cor 11,27-29).</li>
-<li><strong>Faltar à Missa Dominical por Preguiça:</strong> A negligência deliberada ao preceito dominical sem motivo grave de saúde constitui pecado mortal.</li>
+<li><strong>Faltar à Missa de domingo ou dia de preceito sem justa razão:</strong> A falta deliberada é matéria grave; a responsabilidade pessoal também considera conhecimento e consentimento (<a href="https://www.vatican.va/archive/cathechism_po/index_new/p3s2cap1_2083-2195_po.html" rel="noopener noreferrer" target="_blank">Catecismo, § 2181</a>; <a href="https://www.vatican.va/archive/cathechism_po/index_new/p2s2cap1_1210-1419_po.html" rel="noopener noreferrer" target="_blank">§ 1857</a>).</li>
 <li><strong>Praticar Ocultismo ou Superstições:</strong> Rejeitar totalmente horóscopos, feitiçaria, cartomancia, astrologia, espiritismo, simpatias e crenças contrárias ao 1º Mandamento.</li>
 <li><strong>Usar o Santo Nome de Deus em Vão:</strong> Não jurar falsamente, não blasfemar nem proferir o Nome do Senhor sem profundo respeito.</li>
 <li><strong>Pecar contra a Pureza e Castidade:</strong> Evitar pornografia, pensamentos impuros consentidos, fornicação, adultério e ocasiões de pecado.</li>
@@ -1398,10 +1378,10 @@
 </div>
 </div>
 <!-- Consagração a Nossa Senhora -->
-<div aria-modal="true" class="modal" id="modalConsagracaoNossaSenhora" role="dialog">
+<div aria-labelledby="dialog-title-modalConsagracaoNossaSenhora" aria-modal="true" class="modal" id="modalConsagracaoNossaSenhora" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Consagração Total a Nossa Senhora</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalConsagracaoNossaSenhora">Consagração Total a Nossa Senhora</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>A Santa Escravidão de Amor segundo o Tratado da Verdadeira Devoção de São Luís Maria Grignion de Montfort.</p>
 <div class="rezas-container">
@@ -1412,10 +1392,10 @@
 </div>
 </div>
 <!-- Via-Sacra Completa -->
-<div aria-modal="true" class="modal" id="modalViaSacra" role="dialog">
+<div aria-labelledby="dialog-title-modalViaSacra" aria-modal="true" class="modal" id="modalViaSacra" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Via-Sacra Completa (As 14 Estações)</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalViaSacra">Via-Sacra Completa (As 14 Estações)</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p><em>“Nós Vos adoramos, Senhor Jesus Cristo, e Vos bendizemos, porque pela Vossa Santa Cruz remistes o mundo.”</em></p>
 <div class="rezas-container">
@@ -1440,10 +1420,10 @@
 </div>
 </div>
 <!-- Consagração ao Senhor do Bonfim -->
-<div aria-modal="true" class="modal" id="modalBonfim" role="dialog">
+<div aria-labelledby="dialog-title-modalBonfim" aria-modal="true" class="modal" id="modalBonfim" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Consagração ao Senhor do Bonfim</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalBonfim">Consagração ao Senhor do Bonfim</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Senhor do Bonfim, que sois o Pai de infinita bondade e misericórdia, a vossos pés me prostro para consagrar minha vida, minha família e meu trabalho.</p>
 <div class="rezas-container">
@@ -1452,10 +1432,10 @@
 </div>
 </div>
 <!-- Principais Orações Católicas -->
-<div aria-modal="true" class="modal" id="modalPrincipaisOracoes" role="dialog">
+<div aria-labelledby="dialog-title-modalPrincipaisOracoes" aria-modal="true" class="modal" id="modalPrincipaisOracoes" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Principais Orações Católicas</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalPrincipaisOracoes">Principais Orações Católicas</h2>
 <p>Essas orações são pilares da fé católica, recitadas diariamente por milhões de fiéis.</p>
 <div class="rezas-container">
 <h3>Pai Nosso:</h3>
@@ -1474,10 +1454,10 @@
 </div>
 </div>
 <!-- Consagração a Deus -->
-<div aria-modal="true" class="modal" id="modalConsagracaoDeus" role="dialog">
+<div aria-labelledby="dialog-title-modalConsagracaoDeus" aria-modal="true" class="modal" id="modalConsagracaoDeus" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Consagração a Deus</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalConsagracaoDeus">Consagração a Deus</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Esboço de sermão para reflexão sobre a consagração a Deus.</p>
 <div class="rezas-container">
@@ -1491,7 +1471,7 @@
 <p><strong>II – Tal Consagração não será uma cruz.</strong></p>
 <ul>
 <li>1. Seremos novas criaturas. - <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/2co/5/17" rel="noopener noreferrer" target="_blank">II Coríntios 5:17</a>.</li>
-<li>2. Ele pede completa consagração. – <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mc/5/17" rel="noopener noreferrer" target="_blank">Marcos 5:17</a>. (Mãe, pai, filho, filha, vida, tudo.)</li>
+<li>2. A entrega total a Deus inclui colocá-lo acima de todos os vínculos e bens. – <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/14/26-33" rel="noopener noreferrer" target="_blank">Lucas 14:26-33</a>. (Leia a passagem no contexto; não significa desprezar a família, mas ordenar toda a vida a Deus.)</li>
 </ul>
 <p><strong>III – Exemplos de consagração completa.</strong></p>
 <ul>
@@ -1509,10 +1489,10 @@
 </div>
 </div>
 <!-- Oração a Deus Todo Poderoso -->
-<div aria-modal="true" class="modal" id="modalOracaoTodoPoderoso" role="dialog">
+<div aria-labelledby="dialog-title-modalOracaoTodoPoderoso" aria-modal="true" class="modal" id="modalOracaoTodoPoderoso" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Oração a Deus Todo Poderoso</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalOracaoTodoPoderoso">Oração a Deus Todo Poderoso</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <div class="rezas-container">
 <p>"Oh, Deus Todo Poderoso, Criador do céu e da terra, nós nos prostramos diante de Ti com humildade e reverência. Reconhecemos a Tua infinita grandeza, o Teu poder sem limites e o Teu amor incondicional por toda a Tua criação.</p>
@@ -1526,10 +1506,10 @@
 </div>
 </div>
 <!-- Como ser um bom Cristão na prática -->
-<div aria-modal="true" class="modal" id="modalBomCristao" role="dialog">
+<div aria-labelledby="dialog-title-modalBomCristao" aria-modal="true" class="modal" id="modalBomCristao" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Como ser um bom Cristão(ã) Católico(a) na prática!</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalBomCristao">Como ser um bom Cristão(ã) Católico(a) na prática!</h2>
 <h3 style="text-align: center; color: #ad1457; margin-top: -0.5rem; font-size: 1.2rem;">O mínimo que um bom Católico deve saber</h3>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p style="text-align:center; font-style:italic;">“Ninguém ama aquilo que não conhece.” – Santo Agostinho</p>
@@ -1609,10 +1589,10 @@
 </div>
 </div>
 <!-- Catecismo da Igreja Católica -->
-<div aria-modal="true" class="modal" id="modalCatecismo" role="dialog">
+<div aria-labelledby="dialog-title-modalCatecismo" aria-modal="true" class="modal" id="modalCatecismo" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>O Catecismo da Igreja Católica</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalCatecismo">O Catecismo da Igreja Católica</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>O Catecismo da Igreja Católica (CIC) é um livro extenso que apresenta a doutrina católica de forma sistemática. Ele está dividido em quatro partes principais, que resumem os pilares da fé:</p>
 <div class="rezas-container">
@@ -1655,10 +1635,10 @@
 </div>
 </div>
 <!-- A Fé Católica -->
-<div aria-modal="true" class="modal" id="modalFeCatolica" role="dialog">
+<div aria-labelledby="dialog-title-modalFeCatolica" aria-modal="true" class="modal" id="modalFeCatolica" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>A Fé Católica</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalFeCatolica">A Fé Católica</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>A Fé Católica é um dom sobrenatural de Deus. É o ato pelo qual cremos em Deus e em tudo o que Ele revelou e que a Santa Igreja nos propõe a crer, porque Ele é a Verdade. A fé é um tesouro que cresce com a oração, a leitura da Bíblia e a prática dos sacramentos. É a base da nossa vida com Deus e a certeza daquilo que não vemos.</p>
 <div class="rezas-container">
@@ -1674,10 +1654,10 @@
 </div>
 </div>
 <!-- O Acolhimento na Fé -->
-<div aria-modal="true" class="modal" id="modalInclusao" role="dialog">
+<div aria-labelledby="dialog-title-modalInclusao" aria-modal="true" class="modal" id="modalInclusao" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>O Acolhimento na Fé</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalInclusao">O Acolhimento na Fé</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>A Igreja, como o Corpo de Cristo, é chamada a ser um lugar de acolhimento para todas as pessoas, sem distinção. A fé católica nos ensina que cada ser humano é criado à imagem e semelhança de Deus, com dignidade e valor incalculáveis. O amor de Deus é universal e se estende a todos os seus filhos e filhas, como Jesus nos mostrou em sua vida e ministério.</p>
 <div class="rezas-container">
@@ -1700,10 +1680,10 @@
 </div>
 </div>
 <!-- Como ser Santo segundo Carlo Acutis -->
-<div aria-modal="true" class="modal" id="modalAcutis" role="dialog">
+<div aria-labelledby="dialog-title-modalAcutis" aria-modal="true" class="modal" id="modalAcutis" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Como ser Santo segundo Carlo Acutis</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalAcutis">Como ser Santo segundo Carlo Acutis</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>Carlo Acutis, um jovem católico que usou a internet para evangelizar, nos deixou um ensinamento simples e poderoso: a santidade não é algo distante, mas sim um caminho acessível a todos.</p>
 <div class="rezas-container">
@@ -1719,10 +1699,10 @@
 </div>
 </div>
 <!-- Perspectiva Bíblica de Deus Todo-Poderoso -->
-<div aria-modal="true" class="modal" id="modalDeusPoderoso" role="dialog">
+<div aria-labelledby="dialog-title-modalDeusPoderoso" aria-modal="true" class="modal" id="modalDeusPoderoso" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Perspectiva Bíblica de Deus Todo-Poderoso</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalDeusPoderoso">Perspectiva Bíblica de Deus Todo-Poderoso</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>A Bíblia é uma fonte de inspiração e ensinamentos para muitas pessoas, abordando diversos temas. Ela apresenta Deus de várias maneiras, com diferentes nomes e atributos que revelam sua natureza e seu relacionamento com a humanidade.</p>
 <div class="rezas-container">
@@ -1730,17 +1710,17 @@
 <ul>
 <li><strong>Criador e Soberano:</strong> Deus é apresentado como o criador de todas as coisas, do universo e da vida. Ele é visto como o ser supremo, com total poder e autoridade sobre a criação. Versículo de exemplo: "<a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/gn/1/1" rel="noopener noreferrer" target="_blank">No princípio, criou Deus os céus e a terra. (Gênesis 1:1)</a>"</li>
 <li><strong>Pai e Amoroso:</strong> A Bíblia também descreve Deus como um Pai que ama a sua criação. Esse amor não se limita a um sentimento, mas se manifesta em ações, como a promessa de salvação. Versículo de exemplo: "<a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/3/16" rel="noopener noreferrer" target="_blank">Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito... (João 3:16)</a>"</li>
-<li><strong>Justo e Misericordioso:</strong> A justiça de Deus é um tema recorrente, mas é sempre equilibrada pela sua misericórdia. Ele é justo em seus julgamentos, mas também oferece perdão e compaixão a quem se arrepende. Versículo de exemplo: "<a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/103/8" rel="noopener noreferrer" target="_blank">O Senhor é compassivo e misericordioso, longânimo e mui benigno. (Salmo 103:8)</a>"</li>
+<li><strong>Justo e Misericordioso:</strong> A justiça de Deus é um tema recorrente, mas é sempre equilibrada pela sua misericórdia. Ele é justo em seus julgamentos, mas também oferece perdão e compaixão a quem se arrepende. Versículo de exemplo: "<a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/103/8" rel="noopener noreferrer" target="_blank">Misericordioso e piedoso é o Senhor; longânimo e grande em benignidade. (Salmo 103:8)</a>"</li>
 <li><strong>Presença Constante:</strong> A Bíblia ensina que Deus está sempre presente e é acessível através da oração e da fé, e que ele se manifesta na vida das pessoas de diversas maneiras. Versículo de exemplo: "<a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/js/1/5" rel="noopener noreferrer" target="_blank">Não te deixarei, nem te desampararei. (Josué 1:5)</a>"</li>
 </ul>
 </div>
 </div>
 </div>
 <!-- ==================== NOVO MODAL: ORAÇÕES ESSENCIAIS ==================== -->
-<div aria-modal="true" class="modal" id="modalOracoesEssenciais" role="dialog">
+<div aria-labelledby="dialog-title-modalOracoesEssenciais" aria-modal="true" class="modal" id="modalOracoesEssenciais" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Orações Essenciais para o Católico</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalOracoesEssenciais">Orações Essenciais para o Católico</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <div class="modal-lead">
 <strong>Estas são as orações que todo católico precisa saber!</strong> Reze com fé e abra o seu coração para Deus.
@@ -1785,10 +1765,10 @@
 </div>
 <!-- ==================== MODAIS DOS DOCUMENTOS DA IGREJA ==================== -->
 <!-- ENCÍCLICAS -->
-<div aria-modal="true" class="modal" id="modalEnciclicas" role="dialog">
+<div aria-labelledby="dialog-title-modalEnciclicas" aria-modal="true" class="modal" id="modalEnciclicas" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Encíclicas</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalEnciclicas">Encíclicas</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>As encíclicas são cartas solenes do Papa dirigidas aos bispos e fiéis, tratando de temas doutrinários, morais ou pastorais de grande importância para a Igreja e o mundo. São ferramentas fundamentais de ensino do Magistério Pontifício.</p>
 <div class="rezas-container">
@@ -1810,10 +1790,10 @@
 </div>
 </div>
 <!-- EXORTAÇÕES APOSTÓLICAS -->
-<div aria-modal="true" class="modal" id="modalExortacoes" role="dialog">
+<div aria-labelledby="dialog-title-modalExortacoes" aria-modal="true" class="modal" id="modalExortacoes" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Exortações Apostólicas</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalExortacoes">Exortações Apostólicas</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>As exortações apostólicas são documentos que estimulam os fiéis a viver a fé de maneira mais profunda, oferecendo orientações pastorais para o dia a dia da Igreja.</p>
 <div class="rezas-container">
@@ -1824,15 +1804,15 @@
 <li><strong><em>Christus Vivit</em> (2019) – Papa Francisco</strong> – Sobre os jovens, a fé e o discernimento vocacional. Escrita após o Sínodo dos Jovens, é uma carta dirigida aos jovens de todo o mundo, encorajando-os a serem protagonistas da fé e da mudança na Igreja. <a class="documento-link" href="https://www.vatican.va/content/francesco/pt/apost_exhortations/documents/papa-francesco_esortazione-ap_20190325_christus-vivit.html" rel="noopener noreferrer" target="_blank">Leia aqui</a></li>
 <li><strong><em>Querida Amazonia</em> (2020) – Papa Francisco</strong> – Sobre a região amazônica, convocando um compromisso integral com a ecologia, a justiça social e a inculturação da fé, valorizando os povos indígenas e suas culturas. <a class="documento-link" href="https://www.vatican.va/content/francesco/pt/apost_exhortations/documents/papa-francesco_esortazione-ap_20200202_querida-amazonia.html" rel="noopener noreferrer" target="_blank">Leia aqui</a></li>
 <li><strong><em>C’est la Confiance</em> (2023) – Papa Francisco</strong> – Sobre a confiança no amor misericordioso de Deus, inspirada na vida e espiritualidade de Santa Teresinha do Menino Jesus, que é proclamada Doutora da Igreja.
-            </li></ul>
+             <a href="https://www.vatican.va/content/francesco/pt/apost_exhortations/documents/20231015-santateresa-delbambinogesu.html" rel="noopener noreferrer" target="_blank">Texto oficial da Santa Sé (português)</a> · versão publicada em 15 de outubro de 2023.</li></ul>
 </div>
 </div>
 </div>
 <!-- CONSTITUIÇÕES APOSTÓLICAS -->
-<div aria-modal="true" class="modal" id="modalConstituicoes" role="dialog">
+<div aria-labelledby="dialog-title-modalConstituicoes" aria-modal="true" class="modal" id="modalConstituicoes" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Constituições Apostólicas</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalConstituicoes">Constituições Apostólicas</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
 <p>As constituições apostólicas são documentos solenes que estabelecem normas e diretrizes para a vida da Igreja, frequentemente usadas para reformas litúrgicas ou para definir doutrinas importantes.</p>
 <div class="rezas-container">
@@ -1840,19 +1820,19 @@
 <ul>
 <li><strong><em>Munificentissimus Deus</em> (1950) – Papa Pio XII</strong> – Define o dogma da Assunção de Nossa Senhora em corpo e alma ao Céu, um dos poucos dogmas marianos proclamados por um Papa no século XX. <a class="documento-link" href="https://www.vatican.va/content/pius-xii/pt/apost_constitutions/documents/hf_p-xii_apc_19501101_munificentissimus-deus.html" rel="noopener noreferrer" target="_blank">Leia aqui</a></li>
 <li><strong><em>Ineffabilis Deus</em> (1854) – Papa Pio IX</strong> – Define o dogma da Imaculada Conceição de Maria, proclamando que a Virgem Maria foi concebida sem pecado original por uma graça especial de Deus.
-                <li><strong><em>Sacrosanctum Concilium</em> (1963) – Papa Paulo VI</strong> – Na verdade, é a Constituição Apostólica do Concílio Vaticano II sobre a Sagrada Liturgia, que promoveu a reforma litúrgica e o uso da língua vernácula na Missa. <a class="documento-link" href="https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19631204_sacrosanctum-concilium_po.html" rel="noopener noreferrer" target="_blank">Leia aqui</a></li>
+                 <a href="https://www.vatican.va/content/pius-ix/pt/documents/18541208-costituzione-apostolica-ineffabilis-deus.html" rel="noopener noreferrer" target="_blank">Ler texto oficial da Santa Sé</a></li><li><strong>Sacrosanctum Concilium (1963)</strong> — Constituição do Concílio Vaticano II sobre a Sagrada Liturgia, promulgada pelo Papa Paulo VI; não é uma Constituição Apostólica papal. <a href="https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19631204_sacrosanctum-concilium_po.html" rel="noopener noreferrer" target="_blank">Ler texto oficial da Santa Sé</a></li>
 <li><strong><em>Praedicate Evangelium</em> (2022) – Papa Francisco</strong> – Sobre a reforma da Cúria Romana, reorganizando os dicastérios e estruturas do governo central da Igreja para uma maior eficiência e sinodalidade. <a class="documento-link" href="https://www.vatican.va/content/francesco/pt/apost_constitutions/documents/20220319-costituzione-ap-praedicate-evangelium.html" rel="noopener noreferrer" target="_blank">Leia aqui</a></li>
-</li></ul>
+</ul>
 </div>
 </div>
 </div>
 <!-- MOTU PRÓPRIO -->
-<div aria-modal="true" class="modal" id="modalMotuProprio" role="dialog">
+<div aria-labelledby="dialog-title-modalMotuProprio" aria-modal="true" class="modal" id="modalMotuProprio" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Motu Próprio</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalMotuProprio">Motu Próprio</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
-<p>Um Motu Próprio é um documento emitido pelo Papa por iniciativa própria, sem a necessidade de consulta a outros órgãos da Igreja. Geralmente trata de assuntos específicos, disciplinares ou administrativos.</p>
+<p>Motu proprio (literalmente, “por iniciativa própria”) designa uma forma de ato pontifício. A expressão, sozinha, não permite concluir quais consultas ocorreram nem o alcance jurídico do documento; é necessário ler o texto e considerar normas posteriores.</p>
 <div class="rezas-container">
 <h3>Exemplos de Motu Próprio:</h3>
 <ul>
@@ -1865,59 +1845,57 @@
 </div>
 </div>
 <!-- BULAS E BREVES -->
-<div aria-modal="true" class="modal" id="modalBulasBreves" role="dialog">
+<div aria-labelledby="dialog-title-modalBulasBreves" aria-modal="true" class="modal" id="modalBulasBreves" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button">×</span>
-<h2>Bulas e Breves</h2>
+<button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalBulasBreves">Bulas e Breves</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
-<p>As Bulas e Breves são documentos formais que têm um peso maior em termos de autoridade. As bulas são usadas para proclamações importantes, como definições de dogmas, convocações de concílios ou canonizações. Os breves são versões menos solenes, usadas para questões administrativas ou de menor porte.<p>
-<div class="rezas-container">
+<p>Bulas e breves são formas históricas de documentos pontifícios. Não constituem, por si sós, uma escala simples de autoridade: o alcance de cada documento depende do conteúdo, da autoridade que o emite e do contexto jurídico e pastoral.</p><p>
+</p><div class="rezas-container">
 <h3>Exemplos de Bulas:</h3>
 <ul>
-<li><strong><em>Unam Sanctam</em> (1302) – Papa Bonifácio VIII</strong> – Uma das bulas mais importantes da história, que afirma a plenitude do poder do Papa e a necessidade da submissão ao Romano Pontífice para a salvação. Como não há versão oficial em português no site do Vaticano, disponibilizamos o texto em latim e, abaixo, um resumo do seu conteúdo.
-                <li><strong><em>Ineffabilis Deus</em> (1854) – Papa Pio IX</strong> – Define o dogma da Imaculada Conceição de Maria.
-                <li><strong><em>Munificentissimus Deus</em> (1950) – Papa Pio XII</strong> – Define o dogma da Assunção de Nossa Senhora. <a class="documento-link" href="https://www.vatican.va/content/pius-xii/pt/apost_constitutions/documents/hf_p-xii_apc_19501101_munificentissimus-deus.html" rel="noopener noreferrer" target="_blank">Leia aqui</a></li>
-</li></li></ul>
+<li><strong>Unam Sanctam (1302) – Papa Bonifácio VIII</strong> — bula histórica. A Santa Sé cita um trecho em documento oficial; não foi localizado aqui o texto integral no portal da Santa Sé. <a href="https://www.vatican.va/roman_curia/congregations/cfaith/cti_documents/rc_con_cfaith_doc_20070419_un-baptised-infants_po.html" rel="noopener noreferrer" target="_blank">Consultar a citação oficial</a></li><li><strong>Ineffabilis Deus (1854) – Papa Pio IX</strong> — documento pontifício que definiu o dogma da Imaculada Conceição, apresentado pela Santa Sé como Constituição Apostólica. <a href="https://www.vatican.va/content/pius-ix/pt/documents/18541208-costituzione-apostolica-ineffabilis-deus.html" rel="noopener noreferrer" target="_blank">Ler texto oficial da Santa Sé</a></li><li><strong><em>Munificentissimus Deus</em> (1950) – Papa Pio XII</strong> – Define o dogma da Assunção de Nossa Senhora. <a class="documento-link" href="https://www.vatican.va/content/pius-xii/pt/apost_constitutions/documents/hf_p-xii_apc_19501101_munificentissimus-deus.html" rel="noopener noreferrer" target="_blank">Leia aqui</a></li>
+</ul>
 <h4>Resumo da Bula <em>Unam Sanctam</em> (1302):</h4>
-<p>Esta bula é um dos documentos mais importantes da história da Igreja. Nela, o Papa Bonifácio VIII afirma a plenitude do poder espiritual do Papa e a necessidade de submissão ao Romano Pontífice para a salvação da alma. A bula declara que a Igreja é una, santa, católica e apostólica, e que fora dela não há salvação. Além disso, estabelece que tanto o poder espiritual quanto o temporal estão submetidos à autoridade do Papa, sendo este o único que pode julgar em questões de fé e moral, enquanto ele mesmo é julgado apenas por Deus. Este documento foi fundamental para a definição da supremacia papal na Idade Média.</p>
+<p>Unam Sanctam é uma bula promulgada no contexto medieval que trata da unidade da Igreja e da autoridade pontifícia. Seu estudo deve considerar o contexto histórico e o desenvolvimento doutrinal posterior. <a href="https://www.vatican.va/roman_curia/congregations/cfaith/cti_documents/rc_con_cfaith_doc_20070419_un-baptised-infants_po.html" rel="noopener noreferrer" target="_blank">Ver a referência na Santa Sé</a></p>
 <h3>Exemplos de Breves:</h3>
 <ul>
 <li>Os breves são usados para comunicar decisões, conceder privilégios, ou responder a questões menos solenes. Não há uma lista exaustiva, mas muitos documentos pontifícios de caráter administrativo são publicados como breves.</li>
 </ul>
 </div>
-</p></p></div>
+</div>
 </div>
 <!-- ==================== NOVOS MODAIS: POLÍTICA, TERMOS E COOKIES ==================== -->
-<div aria-modal="true" class="modal feedback-modal" id="modalPolitica" role="dialog">
-<div class="modal-content"><span aria-label="Fechar" class="close-button">×</span>
-<h2>Privacidade e publicidade</h2>
+<div aria-labelledby="dialog-title-modalPolitica" aria-modal="true" class="modal feedback-modal" id="modalPolitica" role="dialog">
+<div class="modal-content"><button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalPolitica">Privacidade e publicidade</h2>
 <p>Consulte a <a href="/politica-de-privacidade.html">Política de Privacidade</a>. Nesta versão, anúncios não são carregados; a aprovação do AdSense não significa que estejam ativos.</p>
 </div>
 </div>
-<div aria-modal="true" class="modal feedback-modal" id="modalTermos" role="dialog">
-<div class="modal-content"><span aria-label="Fechar" class="close-button">×</span>
-<h2>Termos de Uso</h2><p>Leia os <a href="/termos-de-uso.html">Termos de Uso</a> do Reza do Terço, projeto independente mantido por Fernando Henrique de Oliveira Farias.</p>
+<div aria-labelledby="dialog-title-modalTermos" aria-modal="true" class="modal feedback-modal" id="modalTermos" role="dialog">
+<div class="modal-content"><button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalTermos">Termos de Uso</h2><p>Leia os <a href="/termos-de-uso.html">Termos de Uso</a> do Reza do Terço, projeto independente mantido por Fernando Henrique de Oliveira Farias.</p>
 </div>
 </div>
-<div aria-modal="true" class="modal feedback-modal" id="modalCookies" role="dialog">
-<div class="modal-content"><span aria-label="Fechar" class="close-button">×</span>
-<h2>Política de Cookies</h2><p>Consulte a <a href="/politica-de-cookies.html">Política de Cookies</a>. O aviso apenas guarda a preferência de ocultá-lo; não registra consentimento publicitário.</p>
+<div aria-labelledby="dialog-title-modalCookies" aria-modal="true" class="modal feedback-modal" id="modalCookies" role="dialog">
+<div class="modal-content"><button aria-label="Fechar janela" class="close-button" type="button">×</button>
+<h2 id="dialog-title-modalCookies">Política de Cookies</h2><p>Consulte a <a href="/politica-de-cookies.html">Política de Cookies</a>. O aviso apenas guarda a preferência de ocultá-lo; não registra consentimento publicitário.</p>
 </div>
 </div>
 <!-- ==================== MODAL DE AUTENTICAÇÃO ==================== -->
-<div aria-modal="true" class="modal auth-modal" id="modalAuth" role="dialog">
+<div aria-labelledby="dialog-title-modalAuth" aria-modal="true" class="modal auth-modal" id="modalAuth" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button" id="authModalClose">×</span>
-<h2>Bem-vindo(a)</h2>
+<button aria-label="Fechar janela" class="close-button" id="authModalClose" type="button">×</button>
+<h2 id="dialog-title-modalAuth">Bem-vindo(a)</h2>
 <div class="auth-tabs">
 <button class="auth-tab active" data-tab="login">Entrar</button>
 <button class="auth-tab" data-tab="register">Criar Conta</button>
 </div>
-<div class="auth-error" id="authError"></div>
+<div aria-live="polite" class="auth-error" id="authError" role="status"></div>
 <!-- Formulário de Login -->
 <form class="auth-form" id="loginForm">
-<input id="loginEmail" placeholder="E-mail" required="" type="email"/>
-<input id="loginPassword" placeholder="Senha" required="" type="password"/>
+<input aria-label="E-mail para entrar" autocomplete="email" id="loginEmail" placeholder="E-mail" required="" type="email"/>
+<input aria-label="Senha para entrar" autocomplete="current-password" id="loginPassword" placeholder="Senha" required="" type="password"/>
 <button class="btn-auth-submit" type="submit">Entrar</button>
 <button class="forgot-password-link" id="resendConfirmationBtn" style="display:none" type="button">Reenviar confirmação do e-mail</button>
 <button class="forgot-password-link" id="forgotPasswordBtn" type="button">Esqueci minha senha</button>
@@ -1925,42 +1903,42 @@
 <div class="social-login">
 <button class="social-btn google" data-social="google" type="button">Google</button>
 <button class="social-btn facebook" data-social="facebook" type="button">Facebook</button>
-<button class="social-btn apple" data-social="apple" type="button">Apple</button>
+
 </div>
 </form>
 <!-- Formulário de Cadastro -->
 <form class="auth-form hidden" id="registerForm">
-<input id="registerName" placeholder="Nome completo" required="" type="text"/>
-<input id="registerEmail" placeholder="E-mail" required="" type="email"/>
-<input id="registerPassword" minlength="8" placeholder="Senha (mínimo 8 caracteres)" required="" type="password"/>
+<input aria-label="Nome completo para criar conta" autocomplete="name" id="registerName" placeholder="Nome completo" required="" type="text"/>
+<input aria-label="E-mail para criar conta" autocomplete="email" id="registerEmail" placeholder="E-mail" required="" type="email"/>
+<input aria-label="Senha para criar conta" autocomplete="new-password" id="registerPassword" minlength="8" placeholder="Senha (mínimo 8 caracteres)" required="" type="password"/>
 <button class="btn-auth-submit" type="submit">Criar Conta</button>
 <div class="auth-divider">ou continue com</div>
 <div class="social-login">
 <button class="social-btn google" data-social="google" type="button">Google</button>
 <button class="social-btn facebook" data-social="facebook" type="button">Facebook</button>
-<button class="social-btn apple" data-social="apple" type="button">Apple</button>
+
 </div>
 </form>
 <form class="auth-form hidden" id="resetPasswordForm">
 <p style="color:var(--text-muted);font-size:.9rem">Informe seu e-mail e enviaremos um link para redefinir a senha.</p>
-<input id="resetEmail" placeholder="E-mail da conta" required="" type="email"/>
+<input aria-label="E-mail da conta para recuperar a senha" autocomplete="email" id="resetEmail" placeholder="E-mail da conta" required="" type="email"/>
 <button class="btn-auth-submit" type="submit">Enviar link de recuperação</button>
 <button class="forgot-password-link" id="backToLoginFromReset" type="button">Voltar para entrar</button>
 </form>
 <form class="auth-form hidden" id="newPasswordForm">
 <p style="color:var(--text-muted);font-size:.9rem">Escolha uma nova senha para sua conta.</p>
-<input id="recoveryNewPassword" minlength="8" placeholder="Nova senha (mínimo 8 caracteres)" required="" type="password"/>
-<input id="recoveryConfirmPassword" minlength="8" placeholder="Confirme a nova senha" required="" type="password"/>
+<input aria-label="Nova senha da conta" autocomplete="new-password" id="recoveryNewPassword" minlength="8" placeholder="Nova senha (mínimo 8 caracteres)" required="" type="password"/>
+<input aria-label="Confirmação da nova senha" autocomplete="new-password" id="recoveryConfirmPassword" minlength="8" placeholder="Confirme a nova senha" required="" type="password"/>
 <button class="btn-auth-submit" type="submit">Salvar nova senha</button>
 <button class="forgot-password-link" id="backToLoginFromRecovery" type="button">Voltar para entrar</button>
 </form>
 </div>
 </div>
 <!-- ==================== MODAL DE PERFIL (MINHA CONTA) ==================== -->
-<div aria-modal="true" class="modal profile-modal" id="modalProfile" role="dialog">
+<div aria-labelledby="dialog-title-modalProfile" aria-modal="true" class="modal profile-modal" id="modalProfile" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button" id="profileModalClose">×</span>
-<h2>Minha Conta</h2>
+<button aria-label="Fechar janela" class="close-button" id="profileModalClose" type="button">×</button>
+<h2 id="dialog-title-modalProfile">Minha Conta</h2>
 <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.2rem;">Gerencie suas informações pessoais e preferências</p>
 <!-- Input oculto para upload de foto -->
 <input accept="image/*" id="profileAvatarInput" style="display:none;" type="file"/>
@@ -1970,8 +1948,8 @@
 <span id="avatarPlaceholderLarge">👤</span>
 </div>
 <div>
-<div class="profile-name" id="profileDisplayNameLarge">Fernando Henrique</div>
-<div class="profile-email" id="profileEmailLarge">fernando30henrique@gmail.com</div>
+<div class="profile-name" id="profileDisplayNameLarge">Usuário</div>
+<div class="profile-email" id="profileEmailLarge">E-mail não informado</div>
 <div class="profile-verified" id="profileVerifiedLarge">Verificação da conta</div>
 </div>
 </div>
@@ -1980,60 +1958,60 @@
 <!-- Menu de opções -->
 <div class="profile-menu">
 <!-- Mensagens -->
-<div class="profile-menu-item" data-action="messages">
-<span class="menu-icon">💬</span>
+<button class="profile-menu-item" data-action="messages" type="button">
+<span aria-hidden="true" class="menu-icon">💬</span>
 <span class="menu-text">Mensagens</span>
 <span class="menu-sub">Suas notificações e mensagens recentes</span>
-</div>
+</button>
 <!-- Preferências de mensagens -->
-<div class="profile-menu-item" data-action="preferences">
-<span class="menu-icon">⚙️</span>
+<button class="profile-menu-item" data-action="preferences" type="button">
+<span aria-hidden="true" class="menu-icon">⚙️</span>
 <span class="menu-text">Preferências de mensagens</span>
 <span class="menu-sub">Escolha quais mensagens você quer receber e por onde</span>
-</div>
+</button>
 <div class="profile-divider"></div>
 <!-- Conta - Alterar nome -->
-<div class="profile-menu-item" data-action="change-name">
-<span class="menu-icon">✏️</span>
+<button class="profile-menu-item" data-action="change-name" type="button">
+<span aria-hidden="true" class="menu-icon">✏️</span>
 <span class="menu-text">Alterar nome</span>
 <span class="menu-sub">Atualize seu nome de exibição</span>
-</div>
-<div class="profile-menu-item" data-action="change-public-alias">
-<span class="menu-icon">🛡️</span>
+</button>
+<button class="profile-menu-item" data-action="change-public-alias" type="button">
+<span aria-hidden="true" class="menu-icon">🛡️</span>
 <span class="menu-text">Nome público nas mensagens</span>
 <span class="menu-sub">Use um apelido; seu e-mail não será exibido</span>
-</div>
+</button>
 <!-- Conta - Alterar e-mail -->
-<div class="profile-menu-item" data-action="change-email">
-<span class="menu-icon">📧</span>
+<button class="profile-menu-item" data-action="change-email" type="button">
+<span aria-hidden="true" class="menu-icon">📧</span>
 <span class="menu-text">Alterar e-mail</span>
 <span class="menu-sub">Atualize seu endereço de e-mail</span>
-</div>
+</button>
 <!-- Conta - Alterar senha -->
-<div class="profile-menu-item" data-action="change-password">
-<span class="menu-icon">🔒</span>
+<button class="profile-menu-item" data-action="change-password" type="button">
+<span aria-hidden="true" class="menu-icon">🔒</span>
 <span class="menu-text">Alterar senha</span>
 <span class="menu-sub">Atualize sua senha de acesso</span>
-</div>
+</button>
 <!-- Sair da conta -->
-<div class="profile-menu-item" data-action="logout">
-<span class="menu-icon">🚪</span>
+<button class="profile-menu-item" data-action="logout" type="button">
+<span aria-hidden="true" class="menu-icon">🚪</span>
 <span class="menu-text">Sair da conta</span>
 <span class="menu-sub">Deslogar do seu dispositivo atual</span>
-</div>
+</button>
 <div class="profile-divider"></div>
 <!-- Desativar conta temporariamente -->
-<div class="profile-menu-item danger" data-action="deactivate-account">
-<span class="menu-icon">⏸️</span>
+<button class="profile-menu-item danger" data-action="deactivate-account" type="button">
+<span aria-hidden="true" class="menu-icon">⏸️</span>
 <span class="menu-text">Desativar minha conta</span>
 <span class="menu-sub">Pausar o acesso e reativar ao entrar novamente</span>
-</div>
+</button>
 <!-- Excluir minha conta (zona de perigo simplificada) -->
-<div class="profile-menu-item danger" data-action="delete-account">
-<span class="menu-icon">🗑️</span>
+<button class="profile-menu-item danger" data-action="delete-account" type="button">
+<span aria-hidden="true" class="menu-icon">🗑️</span>
 <span class="menu-text">Excluir minha conta</span>
 <span class="menu-sub" style="color: var(--danger);">Esta ação é irreversível</span>
-</div>
+</button>
 </div>
 <!-- Áreas de edição (ocultas) -->
 <div class="profile-edit-form" id="editNameForm">
@@ -2090,10 +2068,10 @@
 </div>
 </div>
 <!-- ==================== MODAL DE FEEDBACK ==================== -->
-<div aria-modal="true" class="modal feedback-modal" id="modalFeedback" role="dialog">
+<div aria-labelledby="dialog-title-modalFeedback" aria-modal="true" class="modal feedback-modal" id="modalFeedback" role="dialog">
 <div class="modal-content">
-<span aria-label="Fechar" class="close-button" id="feedbackModalClose">×</span>
-<h2>Conversas e Feedback</h2>
+<button aria-label="Fechar janela" class="close-button" id="feedbackModalClose" type="button">×</button>
+<h2 id="dialog-title-modalFeedback">Conversas e Feedback</h2>
 <p style="margin-bottom:0.5rem;">Envie sua mensagem, sugestão ou oração. As mensagens são públicas; publique com respeito e não inclua dados pessoais seus ou de outras pessoas.</p>
 <p class="feedback-alias-status" id="feedbackAliasStatus">Entre na sua conta e escolha um apelido público antes de publicar. Seu e-mail não será exibido.</p>
 <p>Qualquer visitante pode ler mensagens visíveis. Para denunciar, entre na conta; denúncias são privadas e analisadas pelo administrador.</p>
@@ -2123,5 +2101,5 @@
 <script defer="" src="js/supabase-app.js"></script>
 <script defer="" src="js/sharing.js"></script>
 <script defer="" src="js/biblioteca.js"></script>
-<div aria-labelledby="titRoteirosTerco" aria-modal="true" class="modal" id="modalRoteirosTercoBiblicos" role="dialog"><div class="modal-content"><span aria-label="Fechar" class="close-button">×</span><h2 id="titRoteirosTerco">28 roteiros bíblicos opcionais para rezar o terço</h2><div class="modal-lead"><strong>Meditações temáticas originais do projeto Reza do Terço.</strong> Elas não criam uma nova forma oficial do Rosário: use, se desejar, a estrutura comum do terço já apresentada neste site, meditando uma intenção em cada dezena. São sugestões privadas e opcionais, não fazem parte da liturgia nem substituem as celebrações ou sacramentos.</div><div class="quaresma-step"><p><strong>Referências de orientação:</strong> a Carta Apostólica <em>Rosarium Virginis Mariae</em> apresenta o Rosário como contemplação dos mistérios de Cristo; o <em>Diretório sobre Piedade Popular e Liturgia</em> orienta a relação entre exercícios de piedade e liturgia. Estes 28 roteiros temáticos são uma proposta editorial independente, não textos oficiais da Igreja nem devoções aprovadas por autoridade eclesiástica.</p><p><a href="https://www.vatican.va/content/john-paul-ii/en/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html" rel="noopener noreferrer" target="_blank">Rosarium Virginis Mariae — Santa Sé</a> · <a href="https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html" rel="noopener noreferrer" target="_blank">Diretório sobre Piedade Popular e Liturgia — Santa Sé</a></p></div><details class="added-prayer-route"><summary>01. Fé em meio às dúvidas</summary><p>Uma dezena por intenção: pedir a graça de confiar em Deus sem negar as perguntas honestas.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/hb/11/1" rel="noopener noreferrer" target="_blank">Hb 11:1</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mc/9/24" rel="noopener noreferrer" target="_blank">Mc 9:24</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/17/5" rel="noopener noreferrer" target="_blank">Lc 17:5</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/20/29" rel="noopener noreferrer" target="_blank">Jo 20:29</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/14/31" rel="noopener noreferrer" target="_blank">Mt 14:31</a></li></ul></details><details class="added-prayer-route"><summary>02. Esperança cristã</summary><p>Contemple a esperança que nasce da promessa de Cristo e sustenta a perseverança.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/15/13" rel="noopener noreferrer" target="_blank">Rm 15:13</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/11/28" rel="noopener noreferrer" target="_blank">Mt 11:28</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/14/1-3" rel="noopener noreferrer" target="_blank">Jo 14:1-3</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/8/24-25" rel="noopener noreferrer" target="_blank">Rm 8:24-25</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/42/5" rel="noopener noreferrer" target="_blank">Sl 42:5</a></li></ul></details><details class="added-prayer-route"><summary>03. Caridade e serviço</summary><p>Medite no amor concreto ao próximo, especialmente a quem sofre ou precisa de cuidado.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/13/34-35" rel="noopener noreferrer" target="_blank">Jo 13:34-35</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/10/33-37" rel="noopener noreferrer" target="_blank">Lc 10:33-37</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/25/35-40" rel="noopener noreferrer" target="_blank">Mt 25:35-40</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1co/13/4-7" rel="noopener noreferrer" target="_blank">1Cor 13:4-7</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/gl/5/13" rel="noopener noreferrer" target="_blank">Gl 5:13</a></li></ul></details><details class="added-prayer-route"><summary>04. Famílias e lares</summary><p>Apresente a Deus as famílias, pedindo diálogo, proteção, respeito e fidelidade ao amor.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/2/51-52" rel="noopener noreferrer" target="_blank">Lc 2:51-52</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/19/14" rel="noopener noreferrer" target="_blank">Mt 19:14</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/cl/3/12-14" rel="noopener noreferrer" target="_blank">Cl 3:12-14</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/ef/6/1-4" rel="noopener noreferrer" target="_blank">Ef 6:1-4</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/js/24/15" rel="noopener noreferrer" target="_blank">Js 24:15</a></li></ul></details><details class="added-prayer-route"><summary>05. Enfermos e cuidadores</summary><p>Reze pelos doentes e por quem cuida deles; esta oração não substitui assistência médica ou sacramentos.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/8/2-3" rel="noopener noreferrer" target="_blank">Mt 8:2-3</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mc/2/5" rel="noopener noreferrer" target="_blank">Mc 2:5</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/tg/5/14-15" rel="noopener noreferrer" target="_blank">Tg 5:14-15</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/25/36" rel="noopener noreferrer" target="_blank">Mt 25:36</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/11/25" rel="noopener noreferrer" target="_blank">Jo 11:25</a></li></ul></details><details class="added-prayer-route"><summary>06. Consolo no luto</summary><p>Entregue a Deus quem partiu e peça consolo, sem presumir o destino de pessoas concretas.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/11/25-26" rel="noopener noreferrer" target="_blank">Jo 11:25-26</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/5/4" rel="noopener noreferrer" target="_blank">Mt 5:4</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/14/1-3" rel="noopener noreferrer" target="_blank">Jo 14:1-3</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/8/38-39" rel="noopener noreferrer" target="_blank">Rm 8:38-39</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1ts/4/13-14" rel="noopener noreferrer" target="_blank">1Ts 4:13-14</a></li></ul></details><details class="added-prayer-route"><summary>07. Discernimento e sabedoria</summary><p>Peça luz para escolher o bem, com oração, prudência e busca de conselho responsável.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/pv/3/5-6" rel="noopener noreferrer" target="_blank">Pr 3:5-6</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/tg/1/5" rel="noopener noreferrer" target="_blank">Tg 1:5</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/6/12-13" rel="noopener noreferrer" target="_blank">Lc 6:12-13</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/6/33" rel="noopener noreferrer" target="_blank">Mt 6:33</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/16/13" rel="noopener noreferrer" target="_blank">Jo 16:13</a></li></ul></details><details class="added-prayer-route"><summary>08. Vocações e missão</summary><p>Reze por quem discerne a vocação e por comunidades que acompanham com liberdade e cuidado.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/4/19" rel="noopener noreferrer" target="_blank">Mt 4:19</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mc/10/21" rel="noopener noreferrer" target="_blank">Mc 10:21</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/15/16" rel="noopener noreferrer" target="_blank">Jo 15:16</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1co/12/4-7" rel="noopener noreferrer" target="_blank">1Cor 12:4-7</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/12/1" rel="noopener noreferrer" target="_blank">Rm 12:1</a></li></ul></details><details class="added-prayer-route"><summary>09. Paz e reconciliação</summary><p>Peça a paz de Cristo e a coragem de construir reconciliação sem encobrir injustiças.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/14/27" rel="noopener noreferrer" target="_blank">Jo 14:27</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/5/9" rel="noopener noreferrer" target="_blank">Mt 5:9</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/fp/4/6-7" rel="noopener noreferrer" target="_blank">Fl 4:6-7</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/12/18" rel="noopener noreferrer" target="_blank">Rm 12:18</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/16/33" rel="noopener noreferrer" target="_blank">Jo 16:33</a></li></ul></details><details class="added-prayer-route"><summary>10. Perdão e misericórdia</summary><p>Contemple o chamado ao perdão, que não significa aceitar abuso nem dispensar justiça.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/23/34" rel="noopener noreferrer" target="_blank">Lc 23:34</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/6/12" rel="noopener noreferrer" target="_blank">Mt 6:12</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/18/21-22" rel="noopener noreferrer" target="_blank">Mt 18:21-22</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/15/20-24" rel="noopener noreferrer" target="_blank">Lc 15:20-24</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/ef/4/32" rel="noopener noreferrer" target="_blank">Ef 4:32</a></li></ul></details><details class="added-prayer-route"><summary>11. Pobres e vulneráveis</summary><p>Reze para que a fé se traduza em dignidade, solidariedade e serviço concreto.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/4/18" rel="noopener noreferrer" target="_blank">Lc 4:18</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/25/40" rel="noopener noreferrer" target="_blank">Mt 25:40</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/6/20" rel="noopener noreferrer" target="_blank">Lc 6:20</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/tg/2/5" rel="noopener noreferrer" target="_blank">Tg 2:5</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/2co/9/7" rel="noopener noreferrer" target="_blank">2Cor 9:7</a></li></ul></details><details class="added-prayer-route"><summary>12. Cuidado da criação</summary><p>Agradeça pela criação e peça responsabilidade no cuidado da casa comum.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/gn/2/15" rel="noopener noreferrer" target="_blank">Gn 2:15</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/24/1" rel="noopener noreferrer" target="_blank">Sl 24:1</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/8/19-22" rel="noopener noreferrer" target="_blank">Rm 8:19-22</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/6/26" rel="noopener noreferrer" target="_blank">Mt 6:26</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/cl/1/16" rel="noopener noreferrer" target="_blank">Cl 1:16</a></li></ul></details><details class="added-prayer-route"><summary>13. Anúncio do Evangelho</summary><p>Peça coragem para testemunhar a fé com humildade, palavras verdadeiras e obras de caridade.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/28/19-20" rel="noopener noreferrer" target="_blank">Mt 28:19-20</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/at/1/8" rel="noopener noreferrer" target="_blank">At 1:8</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/5/14-16" rel="noopener noreferrer" target="_blank">Mt 5:14-16</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/10/14-15" rel="noopener noreferrer" target="_blank">Rm 10:14-15</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/20/21" rel="noopener noreferrer" target="_blank">Jo 20:21</a></li></ul></details><details class="added-prayer-route"><summary>14. Escuta da Palavra</summary><p>Reze para acolher a Escritura, compreendê-la no contexto e colocá-la em prática.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/24/27" rel="noopener noreferrer" target="_blank">Lc 24:27</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/119/105" rel="noopener noreferrer" target="_blank">Sl 119:105</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/2tm/3/16-17" rel="noopener noreferrer" target="_blank">2Tm 3:16-17</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/4/4" rel="noopener noreferrer" target="_blank">Mt 4:4</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/tg/1/22" rel="noopener noreferrer" target="_blank">Tg 1:22</a></li></ul></details><details class="added-prayer-route"><summary>15. Eucaristia e comunhão</summary><p>Medite no dom da Eucaristia e reze pela unidade e reverência na vida sacramental.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/6/35" rel="noopener noreferrer" target="_blank">Jo 6:35</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/6/51" rel="noopener noreferrer" target="_blank">Jo 6:51</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1co/11/23-26" rel="noopener noreferrer" target="_blank">1Cor 11:23-26</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/24/30-31" rel="noopener noreferrer" target="_blank">Lc 24:30-31</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/6/56" rel="noopener noreferrer" target="_blank">Jo 6:56</a></li></ul></details><details class="added-prayer-route"><summary>16. Dons do Espírito Santo</summary><p>Peça que o Espírito Santo conduza a Igreja e produza frutos de vida cristã.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/14/26" rel="noopener noreferrer" target="_blank">Jo 14:26</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/at/2/1-4" rel="noopener noreferrer" target="_blank">At 2:1-4</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/gl/5/22-23" rel="noopener noreferrer" target="_blank">Gl 5:22-23</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/8/26" rel="noopener noreferrer" target="_blank">Rm 8:26</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1co/12/4-7" rel="noopener noreferrer" target="_blank">1Cor 12:4-7</a></li></ul></details><details class="added-prayer-route"><summary>17. Humildade e serviço</summary><p>Contemple a humildade de Cristo e peça um coração que não busque dominar os outros.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/1/48" rel="noopener noreferrer" target="_blank">Lc 1:48</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/18/13-14" rel="noopener noreferrer" target="_blank">Lc 18:13-14</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/fp/2/5-8" rel="noopener noreferrer" target="_blank">Fl 2:5-8</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/23/12" rel="noopener noreferrer" target="_blank">Mt 23:12</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1pe/5/5-6" rel="noopener noreferrer" target="_blank">1Pd 5:5-6</a></li></ul></details><details class="added-prayer-route"><summary>18. Gratidão</summary><p>Recorde os dons recebidos e agradeça sem ignorar as necessidades e dores presentes.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/17/15-16" rel="noopener noreferrer" target="_blank">Lc 17:15-16</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/103/2" rel="noopener noreferrer" target="_blank">Sl 103:2</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/cl/3/15-17" rel="noopener noreferrer" target="_blank">Cl 3:15-17</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1ts/5/18" rel="noopener noreferrer" target="_blank">1Ts 5:18</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/6/11" rel="noopener noreferrer" target="_blank">Jo 6:11</a></li></ul></details><details class="added-prayer-route"><summary>19. Crianças e proteção</summary><p>Reze pela dignidade, segurança e formação amorosa de todas as crianças.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mc/10/14" rel="noopener noreferrer" target="_blank">Mc 10:14</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/18/3-5" rel="noopener noreferrer" target="_blank">Mt 18:3-5</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/19/14" rel="noopener noreferrer" target="_blank">Mt 19:14</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/pv/22/6" rel="noopener noreferrer" target="_blank">Pr 22:6</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/ef/6/4" rel="noopener noreferrer" target="_blank">Ef 6:4</a></li></ul></details><details class="added-prayer-route"><summary>20. Pessoas idosas</summary><p>Peça respeito, companhia e cuidado para pessoas idosas e para quem as acompanha.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lv/19/32" rel="noopener noreferrer" target="_blank">Lv 19:32</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/71/9" rel="noopener noreferrer" target="_blank">Sl 71:9</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/is/46/4" rel="noopener noreferrer" target="_blank">Is 46:4</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/pv/16/31" rel="noopener noreferrer" target="_blank">Pr 16:31</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1tm/5/1-2" rel="noopener noreferrer" target="_blank">1Tm 5:1-2</a></li></ul></details><details class="added-prayer-route"><summary>21. Perseguidos e caluniados</summary><p>Reze por quem sofre perseguição, violência ou injustiça; busque também proteção concreta.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/5/10-12" rel="noopener noreferrer" target="_blank">Mt 5:10-12</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/15/18-20" rel="noopener noreferrer" target="_blank">Jo 15:18-20</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/12/14" rel="noopener noreferrer" target="_blank">Rm 12:14</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1pe/3/14-16" rel="noopener noreferrer" target="_blank">1Pd 3:14-16</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/5/44" rel="noopener noreferrer" target="_blank">Mt 5:44</a></li></ul></details><details class="added-prayer-route"><summary>22. Trabalho digno</summary><p>Apresente a Deus trabalhadores, desempregados e quem busca condições justas e seguras.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/cl/3/23-24" rel="noopener noreferrer" target="_blank">Cl 3:23-24</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/pv/16/3" rel="noopener noreferrer" target="_blank">Pr 16:3</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/gn/2/15" rel="noopener noreferrer" target="_blank">Gn 2:15</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/2ts/3/10-12" rel="noopener noreferrer" target="_blank">2Ts 3:10-12</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/6/33" rel="noopener noreferrer" target="_blank">Mt 6:33</a></li></ul></details><details class="added-prayer-route"><summary>23. Unidade da Igreja</summary><p>Peça unidade na verdade e na caridade, respeitando a diversidade de dons e serviços.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/17/20-23" rel="noopener noreferrer" target="_blank">Jo 17:20-23</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/ef/4/1-6" rel="noopener noreferrer" target="_blank">Ef 4:1-6</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1co/12/12-13" rel="noopener noreferrer" target="_blank">1Cor 12:12-13</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/cl/3/14" rel="noopener noreferrer" target="_blank">Cl 3:14</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/15/5-6" rel="noopener noreferrer" target="_blank">Rm 15:5-6</a></li></ul></details><details class="added-prayer-route"><summary>24. Conversão e recomeço</summary><p>Peça arrependimento sincero, perdão e força para reparar o mal e recomeçar.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mc/1/15" rel="noopener noreferrer" target="_blank">Mc 1:15</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/15/7" rel="noopener noreferrer" target="_blank">Lc 15:7</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/51/10-12" rel="noopener noreferrer" target="_blank">Sl 51:10-12</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1jo/1/9" rel="noopener noreferrer" target="_blank">1Jo 1:9</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/at/3/19" rel="noopener noreferrer" target="_blank">At 3:19</a></li></ul></details><details class="added-prayer-route"><summary>25. Perseverança na provação</summary><p>Medite na fidelidade de Deus e peça ajuda para atravessar a provação com prudência.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/26/39" rel="noopener noreferrer" target="_blank">Mt 26:39</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/5/3-5" rel="noopener noreferrer" target="_blank">Rm 5:3-5</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1co/10/13" rel="noopener noreferrer" target="_blank">1Cor 10:13</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/tg/1/2-4" rel="noopener noreferrer" target="_blank">Tg 1:2-4</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1pe/5/10" rel="noopener noreferrer" target="_blank">1Pd 5:10</a></li></ul></details><details class="added-prayer-route"><summary>26. Justiça e dignidade humana</summary><p>Reze por uma sociedade justa e por compromisso cristão com a dignidade de cada pessoa.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/am/5/24" rel="noopener noreferrer" target="_blank">Am 5:24</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/is/1/17" rel="noopener noreferrer" target="_blank">Is 1:17</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mq/6/8" rel="noopener noreferrer" target="_blank">Mq 6:8</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/5/6" rel="noopener noreferrer" target="_blank">Mt 5:6</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/tg/2/17" rel="noopener noreferrer" target="_blank">Tg 2:17</a></li></ul></details><details class="added-prayer-route"><summary>27. Viagens e proteção</summary><p>Peça prudência e proteção para viajantes, sem substituir medidas de segurança.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/121/7-8" rel="noopener noreferrer" target="_blank">Sl 121:7-8</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/at/27/23-24" rel="noopener noreferrer" target="_blank">At 27:23-24</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/gn/28/15" rel="noopener noreferrer" target="_blank">Gn 28:15</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/91/11" rel="noopener noreferrer" target="_blank">Sl 91:11</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mc/4/39" rel="noopener noreferrer" target="_blank">Mc 4:39</a></li></ul></details><details class="added-prayer-route"><summary>28. Esperança pelos falecidos</summary><p>Reze pelos falecidos e pelos enlutados, confiando-os à misericórdia de Deus.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/6/40" rel="noopener noreferrer" target="_blank">Jo 6:40</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/14/8" rel="noopener noreferrer" target="_blank">Rm 14:8</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1co/15/20-22" rel="noopener noreferrer" target="_blank">1Cor 15:20-22</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/2tm/4/7-8" rel="noopener noreferrer" target="_blank">2Tm 4:7-8</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/ap/21/4" rel="noopener noreferrer" target="_blank">Ap 21:4</a></li></ul></details></div></div><div aria-labelledby="titOracoesAutorais" aria-modal="true" class="modal" id="modalOracoesAutorais" role="dialog"><div class="modal-content"><span aria-label="Fechar" class="close-button">×</span><h2 id="titOracoesAutorais">12 orações devocionais originais</h2><div class="modal-lead"><strong>Textos autorais preparados para esta biblioteca independente.</strong> São orações particulares, opcionais, não são fórmulas litúrgicas nem textos oficiais do Missal. As referências bíblicas levam diretamente aos trechos indicados na versão ACF; não reproduzimos o texto integral da Bíblia aqui.</div><article class="added-prayer-route added-prayer"><h3>01. Oração para iniciar o dia</h3><p>Deus de bondade, agradeço por este novo dia. Guia meus pensamentos, palavras e ações para que eu procure o bem, trate cada pessoa com dignidade e saiba reconhecer meus limites. Dá-me prudência nas decisões e coragem para cumprir com amor os deveres de hoje. Por Jesus Cristo. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/5/4" rel="noopener noreferrer" target="_blank">Sl 5:4</a></p></article><article class="added-prayer-route added-prayer"><h3>02. Oração de agradecimento</h3><p>Pai, fonte de todo bem, recebe minha gratidão pelas pessoas, oportunidades e pequenos sinais de cuidado que encontro. Ensina-me a não tomar os dons como garantidos e a partilhá-los com generosidade. Quando o dia for difícil, sustenta em mim a esperança. Por Cristo, nosso Senhor. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1ts/5/18" rel="noopener noreferrer" target="_blank">1Ts 5:18</a></p></article><article class="added-prayer-route added-prayer"><h3>03. Oração por sabedoria</h3><p>Senhor, ilumina minha inteligência e minha consciência para que eu reconheça o que é justo. Livra-me da precipitação e do orgulho; ajuda-me a escutar, ponderar as consequências e buscar conselho quando necessário. Que minhas escolhas promovam a verdade e o bem. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/tg/1/5" rel="noopener noreferrer" target="_blank">Tg 1:5</a></p></article><article class="added-prayer-route added-prayer"><h3>04. Oração pela família</h3><p>Deus de amor, guarda as famílias em suas alegrias e dificuldades. Dá-nos paciência para dialogar, humildade para pedir perdão e disposição para proteger os mais vulneráveis. Que nosso lar seja lugar de respeito, cuidado e fé vivida em liberdade. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/cl/3/12-14" rel="noopener noreferrer" target="_blank">Cl 3:12-14</a></p></article><article class="added-prayer-route added-prayer"><h3>05. Oração pelos enfermos e cuidadores</h3><p>Jesus compassivo, olha com ternura os enfermos e fortalece quem os acompanha. Concede-lhes apoio, cuidado digno e serenidade. Abençoa os profissionais de saúde e orienta cada tratamento. Que ninguém fique sozinho em sua fragilidade. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/25/36" rel="noopener noreferrer" target="_blank">Mt 25:36</a></p></article><article class="added-prayer-route added-prayer"><h3>06. Oração pelos enlutados</h3><p>Deus de consolação, acompanha quem sente a ausência de uma pessoa amada. Dá espaço ao luto, acolhe as lágrimas e envia pessoas capazes de oferecer presença respeitosa. Entregamos os falecidos à tua misericórdia e pedimos esperança para os que permanecem. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/11/25-26" rel="noopener noreferrer" target="_blank">Jo 11:25-26</a></p></article><article class="added-prayer-route added-prayer"><h3>07. Oração pela paz</h3><p>Senhor Jesus, concede tua paz aos corações e aos povos. Inspira quem trabalha pela reconciliação, protege as vítimas da violência e dá-nos coragem para recusar o ódio e a vingança. Ajuda-nos a construir paz com verdade, justiça e cuidado mútuo. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/14/27" rel="noopener noreferrer" target="_blank">Jo 14:27</a></p></article><article class="added-prayer-route added-prayer"><h3>08. Oração antes da leitura bíblica</h3><p>Espírito Santo, abre minha atenção para escutar a Palavra de Deus. Ajuda-me a compreender o texto com humildade, considerando seu contexto e a fé da Igreja. Que a leitura me conduza a amar a Deus e ao próximo com ações concretas. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/24/27" rel="noopener noreferrer" target="_blank">Lc 24:27</a></p></article><article class="added-prayer-route added-prayer"><h3>09. Oração pelo trabalho digno</h3><p>Deus Criador, acompanha quem trabalha, quem procura emprego e quem vive a insegurança. Inspira relações laborais justas e seguras. Ajuda-me a realizar minhas tarefas com honestidade, sem esquecer o descanso, a família e a dignidade de cada trabalhador. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/cl/3/23-24" rel="noopener noreferrer" target="_blank">Cl 3:23-24</a></p></article><article class="added-prayer-route added-prayer"><h3>10. Oração por quem sofre injustiça</h3><p>Senhor, escuta as pessoas feridas pela violência, discriminação ou injustiça. Dá-lhes proteção, apoio e acesso à justiça. Converte os corações de quem causa dano e fortalece quem atua com coragem pela dignidade humana. Mostra-me como ajudar sem agravar a situação. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/is/1/17" rel="noopener noreferrer" target="_blank">Is 1:17</a></p></article><article class="added-prayer-route added-prayer"><h3>11. Oração pela criação</h3><p>Deus, fonte da vida, obrigado pela criação que sustenta nossa existência. Ensina-nos a cuidar da água, da terra, dos animais e das comunidades humanas com responsabilidade. Dá sabedoria a quem decide e constância a quem trabalha pela proteção da casa comum. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/gn/2/15" rel="noopener noreferrer" target="_blank">Gn 2:15</a></p></article><article class="added-prayer-route added-prayer"><h3>12. Oração de reconciliação</h3><p>Pai misericordioso, reconheço que preciso da tua graça. Mostra-me o mal que devo abandonar, dá-me sinceridade para reparar o dano causado e coragem para buscar a reconciliação com prudência. Que eu saiba perdoar sem negar a verdade nem permanecer em situações de abuso. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/ef/4/32" rel="noopener noreferrer" target="_blank">Ef 4:32</a></p></article></div></div></body>
+<div aria-labelledby="titRoteirosTerco" aria-modal="true" class="modal" id="modalRoteirosTercoBiblicos" role="dialog"><div class="modal-content"><button aria-label="Fechar janela" class="close-button" type="button">×</button><h2 id="titRoteirosTerco">28 roteiros bíblicos opcionais para rezar o terço</h2><div class="modal-lead"><strong>Meditações temáticas originais do projeto Reza do Terço.</strong> Elas não criam uma nova forma oficial do Rosário: use, se desejar, a estrutura comum do terço já apresentada neste site, meditando uma intenção em cada dezena. São sugestões privadas e opcionais, não fazem parte da liturgia nem substituem as celebrações ou sacramentos.</div><div class="quaresma-step"><p><strong>Referências de orientação:</strong> a Carta Apostólica <em>Rosarium Virginis Mariae</em> apresenta o Rosário como contemplação dos mistérios de Cristo; o <em>Diretório sobre Piedade Popular e Liturgia</em> orienta a relação entre exercícios de piedade e liturgia. Estes 28 roteiros temáticos são uma proposta editorial independente, não textos oficiais da Igreja nem devoções aprovadas por autoridade eclesiástica.</p><p><a href="https://www.vatican.va/content/john-paul-ii/en/apost_letters/2002/documents/hf_jp-ii_apl_20021016_rosarium-virginis-mariae.html" rel="noopener noreferrer" target="_blank">Rosarium Virginis Mariae — Santa Sé</a> · <a href="https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html" rel="noopener noreferrer" target="_blank">Diretório sobre Piedade Popular e Liturgia — Santa Sé</a></p></div><details class="added-prayer-route"><summary>01. Fé em meio às dúvidas</summary><p>Uma dezena por intenção: pedir a graça de confiar em Deus sem negar as perguntas honestas.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/hb/11/1" rel="noopener noreferrer" target="_blank">Hb 11:1</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mc/9/24" rel="noopener noreferrer" target="_blank">Mc 9:24</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/17/5" rel="noopener noreferrer" target="_blank">Lc 17:5</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/20/29" rel="noopener noreferrer" target="_blank">Jo 20:29</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/14/31" rel="noopener noreferrer" target="_blank">Mt 14:31</a></li></ul></details><details class="added-prayer-route"><summary>02. Esperança cristã</summary><p>Contemple a esperança que nasce da promessa de Cristo e sustenta a perseverança.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/15/13" rel="noopener noreferrer" target="_blank">Rm 15:13</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/11/28" rel="noopener noreferrer" target="_blank">Mt 11:28</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/14/1-3" rel="noopener noreferrer" target="_blank">Jo 14:1-3</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/8/24-25" rel="noopener noreferrer" target="_blank">Rm 8:24-25</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/42/5" rel="noopener noreferrer" target="_blank">Sl 42:5</a></li></ul></details><details class="added-prayer-route"><summary>03. Caridade e serviço</summary><p>Medite no amor concreto ao próximo, especialmente a quem sofre ou precisa de cuidado.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/13/34-35" rel="noopener noreferrer" target="_blank">Jo 13:34-35</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/10/33-37" rel="noopener noreferrer" target="_blank">Lc 10:33-37</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/25/35-40" rel="noopener noreferrer" target="_blank">Mt 25:35-40</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1co/13/4-7" rel="noopener noreferrer" target="_blank">1Cor 13:4-7</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/gl/5/13" rel="noopener noreferrer" target="_blank">Gl 5:13</a></li></ul></details><details class="added-prayer-route"><summary>04. Famílias e lares</summary><p>Apresente a Deus as famílias, pedindo diálogo, proteção, respeito e fidelidade ao amor.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/2/51-52" rel="noopener noreferrer" target="_blank">Lc 2:51-52</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/19/14" rel="noopener noreferrer" target="_blank">Mt 19:14</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/cl/3/12-14" rel="noopener noreferrer" target="_blank">Cl 3:12-14</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/ef/6/1-4" rel="noopener noreferrer" target="_blank">Ef 6:1-4</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/js/24/15" rel="noopener noreferrer" target="_blank">Js 24:15</a></li></ul></details><details class="added-prayer-route"><summary>05. Enfermos e cuidadores</summary><p>Reze pelos doentes e por quem cuida deles; esta oração não substitui assistência médica ou sacramentos.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/8/2-3" rel="noopener noreferrer" target="_blank">Mt 8:2-3</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mc/2/5" rel="noopener noreferrer" target="_blank">Mc 2:5</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/tg/5/14-15" rel="noopener noreferrer" target="_blank">Tg 5:14-15</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/25/36" rel="noopener noreferrer" target="_blank">Mt 25:36</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/11/25" rel="noopener noreferrer" target="_blank">Jo 11:25</a></li></ul></details><details class="added-prayer-route"><summary>06. Consolo no luto</summary><p>Entregue a Deus quem partiu e peça consolo, sem presumir o destino de pessoas concretas.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/11/25-26" rel="noopener noreferrer" target="_blank">Jo 11:25-26</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/5/4" rel="noopener noreferrer" target="_blank">Mt 5:4</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/14/1-3" rel="noopener noreferrer" target="_blank">Jo 14:1-3</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/8/38-39" rel="noopener noreferrer" target="_blank">Rm 8:38-39</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1ts/4/13-14" rel="noopener noreferrer" target="_blank">1Ts 4:13-14</a></li></ul></details><details class="added-prayer-route"><summary>07. Discernimento e sabedoria</summary><p>Peça luz para escolher o bem, com oração, prudência e busca de conselho responsável.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/pv/3/5-6" rel="noopener noreferrer" target="_blank">Pr 3:5-6</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/tg/1/5" rel="noopener noreferrer" target="_blank">Tg 1:5</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/6/12-13" rel="noopener noreferrer" target="_blank">Lc 6:12-13</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/6/33" rel="noopener noreferrer" target="_blank">Mt 6:33</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/16/13" rel="noopener noreferrer" target="_blank">Jo 16:13</a></li></ul></details><details class="added-prayer-route"><summary>08. Vocações e missão</summary><p>Reze por quem discerne a vocação e por comunidades que acompanham com liberdade e cuidado.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/4/19" rel="noopener noreferrer" target="_blank">Mt 4:19</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mc/10/21" rel="noopener noreferrer" target="_blank">Mc 10:21</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/15/16" rel="noopener noreferrer" target="_blank">Jo 15:16</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1co/12/4-7" rel="noopener noreferrer" target="_blank">1Cor 12:4-7</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/12/1" rel="noopener noreferrer" target="_blank">Rm 12:1</a></li></ul></details><details class="added-prayer-route"><summary>09. Paz e reconciliação</summary><p>Peça a paz de Cristo e a coragem de construir reconciliação sem encobrir injustiças.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/14/27" rel="noopener noreferrer" target="_blank">Jo 14:27</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/5/9" rel="noopener noreferrer" target="_blank">Mt 5:9</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/fp/4/6-7" rel="noopener noreferrer" target="_blank">Fl 4:6-7</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/12/18" rel="noopener noreferrer" target="_blank">Rm 12:18</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/16/33" rel="noopener noreferrer" target="_blank">Jo 16:33</a></li></ul></details><details class="added-prayer-route"><summary>10. Perdão e misericórdia</summary><p>Contemple o chamado ao perdão, que não significa aceitar abuso nem dispensar justiça.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/23/34" rel="noopener noreferrer" target="_blank">Lc 23:34</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/6/12" rel="noopener noreferrer" target="_blank">Mt 6:12</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/18/21-22" rel="noopener noreferrer" target="_blank">Mt 18:21-22</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/15/20-24" rel="noopener noreferrer" target="_blank">Lc 15:20-24</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/ef/4/32" rel="noopener noreferrer" target="_blank">Ef 4:32</a></li></ul></details><details class="added-prayer-route"><summary>11. Pobres e vulneráveis</summary><p>Reze para que a fé se traduza em dignidade, solidariedade e serviço concreto.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/4/18" rel="noopener noreferrer" target="_blank">Lc 4:18</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/25/40" rel="noopener noreferrer" target="_blank">Mt 25:40</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/6/20" rel="noopener noreferrer" target="_blank">Lc 6:20</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/tg/2/5" rel="noopener noreferrer" target="_blank">Tg 2:5</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/2co/9/7" rel="noopener noreferrer" target="_blank">2Cor 9:7</a></li></ul></details><details class="added-prayer-route"><summary>12. Cuidado da criação</summary><p>Agradeça pela criação e peça responsabilidade no cuidado da casa comum.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/gn/2/15" rel="noopener noreferrer" target="_blank">Gn 2:15</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/24/1" rel="noopener noreferrer" target="_blank">Sl 24:1</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/8/19-22" rel="noopener noreferrer" target="_blank">Rm 8:19-22</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/6/26" rel="noopener noreferrer" target="_blank">Mt 6:26</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/cl/1/16" rel="noopener noreferrer" target="_blank">Cl 1:16</a></li></ul></details><details class="added-prayer-route"><summary>13. Anúncio do Evangelho</summary><p>Peça coragem para testemunhar a fé com humildade, palavras verdadeiras e obras de caridade.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/28/19-20" rel="noopener noreferrer" target="_blank">Mt 28:19-20</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/at/1/8" rel="noopener noreferrer" target="_blank">At 1:8</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/5/14-16" rel="noopener noreferrer" target="_blank">Mt 5:14-16</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/10/14-15" rel="noopener noreferrer" target="_blank">Rm 10:14-15</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/20/21" rel="noopener noreferrer" target="_blank">Jo 20:21</a></li></ul></details><details class="added-prayer-route"><summary>14. Escuta da Palavra</summary><p>Reze para acolher a Escritura, compreendê-la no contexto e colocá-la em prática.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/24/27" rel="noopener noreferrer" target="_blank">Lc 24:27</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/119/105" rel="noopener noreferrer" target="_blank">Sl 119:105</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/2tm/3/16-17" rel="noopener noreferrer" target="_blank">2Tm 3:16-17</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/4/4" rel="noopener noreferrer" target="_blank">Mt 4:4</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/tg/1/22" rel="noopener noreferrer" target="_blank">Tg 1:22</a></li></ul></details><details class="added-prayer-route"><summary>15. Eucaristia e comunhão</summary><p>Medite no dom da Eucaristia e reze pela unidade e reverência na vida sacramental.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/6/35" rel="noopener noreferrer" target="_blank">Jo 6:35</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/6/51" rel="noopener noreferrer" target="_blank">Jo 6:51</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1co/11/23-26" rel="noopener noreferrer" target="_blank">1Cor 11:23-26</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/24/30-31" rel="noopener noreferrer" target="_blank">Lc 24:30-31</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/6/56" rel="noopener noreferrer" target="_blank">Jo 6:56</a></li></ul></details><details class="added-prayer-route"><summary>16. Dons do Espírito Santo</summary><p>Peça que o Espírito Santo conduza a Igreja e produza frutos de vida cristã.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/14/26" rel="noopener noreferrer" target="_blank">Jo 14:26</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/at/2/1-4" rel="noopener noreferrer" target="_blank">At 2:1-4</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/gl/5/22-23" rel="noopener noreferrer" target="_blank">Gl 5:22-23</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/8/26" rel="noopener noreferrer" target="_blank">Rm 8:26</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1co/12/4-7" rel="noopener noreferrer" target="_blank">1Cor 12:4-7</a></li></ul></details><details class="added-prayer-route"><summary>17. Humildade e serviço</summary><p>Contemple a humildade de Cristo e peça um coração que não busque dominar os outros.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/1/48" rel="noopener noreferrer" target="_blank">Lc 1:48</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/18/13-14" rel="noopener noreferrer" target="_blank">Lc 18:13-14</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/fp/2/5-8" rel="noopener noreferrer" target="_blank">Fl 2:5-8</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/23/12" rel="noopener noreferrer" target="_blank">Mt 23:12</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1pe/5/5-6" rel="noopener noreferrer" target="_blank">1Pd 5:5-6</a></li></ul></details><details class="added-prayer-route"><summary>18. Gratidão</summary><p>Recorde os dons recebidos e agradeça sem ignorar as necessidades e dores presentes.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/17/15-16" rel="noopener noreferrer" target="_blank">Lc 17:15-16</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/103/2" rel="noopener noreferrer" target="_blank">Sl 103:2</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/cl/3/15-17" rel="noopener noreferrer" target="_blank">Cl 3:15-17</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1ts/5/18" rel="noopener noreferrer" target="_blank">1Ts 5:18</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/6/11" rel="noopener noreferrer" target="_blank">Jo 6:11</a></li></ul></details><details class="added-prayer-route"><summary>19. Crianças e proteção</summary><p>Reze pela dignidade, segurança e formação amorosa de todas as crianças.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mc/10/14" rel="noopener noreferrer" target="_blank">Mc 10:14</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/18/3-5" rel="noopener noreferrer" target="_blank">Mt 18:3-5</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/19/14" rel="noopener noreferrer" target="_blank">Mt 19:14</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/pv/22/6" rel="noopener noreferrer" target="_blank">Pr 22:6</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/ef/6/4" rel="noopener noreferrer" target="_blank">Ef 6:4</a></li></ul></details><details class="added-prayer-route"><summary>20. Pessoas idosas</summary><p>Peça respeito, companhia e cuidado para pessoas idosas e para quem as acompanha.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lv/19/32" rel="noopener noreferrer" target="_blank">Lv 19:32</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/71/9" rel="noopener noreferrer" target="_blank">Sl 71:9</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/is/46/4" rel="noopener noreferrer" target="_blank">Is 46:4</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/pv/16/31" rel="noopener noreferrer" target="_blank">Pr 16:31</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1tm/5/1-2" rel="noopener noreferrer" target="_blank">1Tm 5:1-2</a></li></ul></details><details class="added-prayer-route"><summary>21. Perseguidos e caluniados</summary><p>Reze por quem sofre perseguição, violência ou injustiça; busque também proteção concreta.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/5/10-12" rel="noopener noreferrer" target="_blank">Mt 5:10-12</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/15/18-20" rel="noopener noreferrer" target="_blank">Jo 15:18-20</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/12/14" rel="noopener noreferrer" target="_blank">Rm 12:14</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1pe/3/14-16" rel="noopener noreferrer" target="_blank">1Pd 3:14-16</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/5/44" rel="noopener noreferrer" target="_blank">Mt 5:44</a></li></ul></details><details class="added-prayer-route"><summary>22. Trabalho digno</summary><p>Apresente a Deus trabalhadores, desempregados e quem busca condições justas e seguras.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/cl/3/23-24" rel="noopener noreferrer" target="_blank">Cl 3:23-24</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/pv/16/3" rel="noopener noreferrer" target="_blank">Pr 16:3</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/gn/2/15" rel="noopener noreferrer" target="_blank">Gn 2:15</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/2ts/3/10-12" rel="noopener noreferrer" target="_blank">2Ts 3:10-12</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/6/33" rel="noopener noreferrer" target="_blank">Mt 6:33</a></li></ul></details><details class="added-prayer-route"><summary>23. Unidade da Igreja</summary><p>Peça unidade na verdade e na caridade, respeitando a diversidade de dons e serviços.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/17/20-23" rel="noopener noreferrer" target="_blank">Jo 17:20-23</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/ef/4/1-6" rel="noopener noreferrer" target="_blank">Ef 4:1-6</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1co/12/12-13" rel="noopener noreferrer" target="_blank">1Cor 12:12-13</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/cl/3/14" rel="noopener noreferrer" target="_blank">Cl 3:14</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/15/5-6" rel="noopener noreferrer" target="_blank">Rm 15:5-6</a></li></ul></details><details class="added-prayer-route"><summary>24. Conversão e recomeço</summary><p>Peça arrependimento sincero, perdão e força para reparar o mal e recomeçar.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mc/1/15" rel="noopener noreferrer" target="_blank">Mc 1:15</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/15/7" rel="noopener noreferrer" target="_blank">Lc 15:7</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/51/10-12" rel="noopener noreferrer" target="_blank">Sl 51:10-12</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1jo/1/9" rel="noopener noreferrer" target="_blank">1Jo 1:9</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/at/3/19" rel="noopener noreferrer" target="_blank">At 3:19</a></li></ul></details><details class="added-prayer-route"><summary>25. Perseverança na provação</summary><p>Medite na fidelidade de Deus e peça ajuda para atravessar a provação com prudência.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/26/39" rel="noopener noreferrer" target="_blank">Mt 26:39</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/5/3-5" rel="noopener noreferrer" target="_blank">Rm 5:3-5</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1co/10/13" rel="noopener noreferrer" target="_blank">1Cor 10:13</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/tg/1/2-4" rel="noopener noreferrer" target="_blank">Tg 1:2-4</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1pe/5/10" rel="noopener noreferrer" target="_blank">1Pd 5:10</a></li></ul></details><details class="added-prayer-route"><summary>26. Justiça e dignidade humana</summary><p>Reze por uma sociedade justa e por compromisso cristão com a dignidade de cada pessoa.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/am/5/24" rel="noopener noreferrer" target="_blank">Am 5:24</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/is/1/17" rel="noopener noreferrer" target="_blank">Is 1:17</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mq/6/8" rel="noopener noreferrer" target="_blank">Mq 6:8</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/5/6" rel="noopener noreferrer" target="_blank">Mt 5:6</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/tg/2/17" rel="noopener noreferrer" target="_blank">Tg 2:17</a></li></ul></details><details class="added-prayer-route"><summary>27. Viagens e proteção</summary><p>Peça prudência e proteção para viajantes, sem substituir medidas de segurança.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/121/7-8" rel="noopener noreferrer" target="_blank">Sl 121:7-8</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/at/27/23-24" rel="noopener noreferrer" target="_blank">At 27:23-24</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/gn/28/15" rel="noopener noreferrer" target="_blank">Gn 28:15</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/91/11" rel="noopener noreferrer" target="_blank">Sl 91:11</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mc/4/39" rel="noopener noreferrer" target="_blank">Mc 4:39</a></li></ul></details><details class="added-prayer-route"><summary>28. Esperança pelos falecidos</summary><p>Reze pelos falecidos e pelos enlutados, confiando-os à misericórdia de Deus.</p><ul><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/6/40" rel="noopener noreferrer" target="_blank">Jo 6:40</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/rm/14/8" rel="noopener noreferrer" target="_blank">Rm 14:8</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1co/15/20-22" rel="noopener noreferrer" target="_blank">1Cor 15:20-22</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/2tm/4/7-8" rel="noopener noreferrer" target="_blank">2Tm 4:7-8</a></li><li>Medite: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/ap/21/4" rel="noopener noreferrer" target="_blank">Ap 21:4</a></li></ul></details></div></div><div aria-labelledby="titOracoesAutorais" aria-modal="true" class="modal" id="modalOracoesAutorais" role="dialog"><div class="modal-content"><button aria-label="Fechar janela" class="close-button" type="button">×</button><h2 id="titOracoesAutorais">12 orações devocionais originais</h2><div class="modal-lead"><strong>Textos autorais preparados para esta biblioteca independente.</strong> São orações particulares, opcionais, não são fórmulas litúrgicas nem textos oficiais do Missal. As referências bíblicas levam diretamente aos trechos indicados na versão ACF; não reproduzimos o texto integral da Bíblia aqui.</div><article class="added-prayer-route added-prayer"><h3>01. Oração para iniciar o dia</h3><p>Deus de bondade, agradeço por este novo dia. Guia meus pensamentos, palavras e ações para que eu procure o bem, trate cada pessoa com dignidade e saiba reconhecer meus limites. Dá-me prudência nas decisões e coragem para cumprir com amor os deveres de hoje. Por Jesus Cristo. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/sl/5/4" rel="noopener noreferrer" target="_blank">Sl 5:4</a></p></article><article class="added-prayer-route added-prayer"><h3>02. Oração de agradecimento</h3><p>Pai, fonte de todo bem, recebe minha gratidão pelas pessoas, oportunidades e pequenos sinais de cuidado que encontro. Ensina-me a não tomar os dons como garantidos e a partilhá-los com generosidade. Quando o dia for difícil, sustenta em mim a esperança. Por Cristo, nosso Senhor. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/1ts/5/18" rel="noopener noreferrer" target="_blank">1Ts 5:18</a></p></article><article class="added-prayer-route added-prayer"><h3>03. Oração por sabedoria</h3><p>Senhor, ilumina minha inteligência e minha consciência para que eu reconheça o que é justo. Livra-me da precipitação e do orgulho; ajuda-me a escutar, ponderar as consequências e buscar conselho quando necessário. Que minhas escolhas promovam a verdade e o bem. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/tg/1/5" rel="noopener noreferrer" target="_blank">Tg 1:5</a></p></article><article class="added-prayer-route added-prayer"><h3>04. Oração pela família</h3><p>Deus de amor, guarda as famílias em suas alegrias e dificuldades. Dá-nos paciência para dialogar, humildade para pedir perdão e disposição para proteger os mais vulneráveis. Que nosso lar seja lugar de respeito, cuidado e fé vivida em liberdade. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/cl/3/12-14" rel="noopener noreferrer" target="_blank">Cl 3:12-14</a></p></article><article class="added-prayer-route added-prayer"><h3>05. Oração pelos enfermos e cuidadores</h3><p>Jesus compassivo, olha com ternura os enfermos e fortalece quem os acompanha. Concede-lhes apoio, cuidado digno e serenidade. Abençoa os profissionais de saúde e orienta cada tratamento. Que ninguém fique sozinho em sua fragilidade. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/mt/25/36" rel="noopener noreferrer" target="_blank">Mt 25:36</a></p></article><article class="added-prayer-route added-prayer"><h3>06. Oração pelos enlutados</h3><p>Deus de consolação, acompanha quem sente a ausência de uma pessoa amada. Dá espaço ao luto, acolhe as lágrimas e envia pessoas capazes de oferecer presença respeitosa. Entregamos os falecidos à tua misericórdia e pedimos esperança para os que permanecem. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/11/25-26" rel="noopener noreferrer" target="_blank">Jo 11:25-26</a></p></article><article class="added-prayer-route added-prayer"><h3>07. Oração pela paz</h3><p>Senhor Jesus, concede tua paz aos corações e aos povos. Inspira quem trabalha pela reconciliação, protege as vítimas da violência e dá-nos coragem para recusar o ódio e a vingança. Ajuda-nos a construir paz com verdade, justiça e cuidado mútuo. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/jo/14/27" rel="noopener noreferrer" target="_blank">Jo 14:27</a></p></article><article class="added-prayer-route added-prayer"><h3>08. Oração antes da leitura bíblica</h3><p>Espírito Santo, abre minha atenção para escutar a Palavra de Deus. Ajuda-me a compreender o texto com humildade, considerando seu contexto e a fé da Igreja. Que a leitura me conduza a amar a Deus e ao próximo com ações concretas. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/lc/24/27" rel="noopener noreferrer" target="_blank">Lc 24:27</a></p></article><article class="added-prayer-route added-prayer"><h3>09. Oração pelo trabalho digno</h3><p>Deus Criador, acompanha quem trabalha, quem procura emprego e quem vive a insegurança. Inspira relações laborais justas e seguras. Ajuda-me a realizar minhas tarefas com honestidade, sem esquecer o descanso, a família e a dignidade de cada trabalhador. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/cl/3/23-24" rel="noopener noreferrer" target="_blank">Cl 3:23-24</a></p></article><article class="added-prayer-route added-prayer"><h3>10. Oração por quem sofre injustiça</h3><p>Senhor, escuta as pessoas feridas pela violência, discriminação ou injustiça. Dá-lhes proteção, apoio e acesso à justiça. Converte os corações de quem causa dano e fortalece quem atua com coragem pela dignidade humana. Mostra-me como ajudar sem agravar a situação. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/is/1/17" rel="noopener noreferrer" target="_blank">Is 1:17</a></p></article><article class="added-prayer-route added-prayer"><h3>11. Oração pela criação</h3><p>Deus, fonte da vida, obrigado pela criação que sustenta nossa existência. Ensina-nos a cuidar da água, da terra, dos animais e das comunidades humanas com responsabilidade. Dá sabedoria a quem decide e constância a quem trabalha pela proteção da casa comum. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/gn/2/15" rel="noopener noreferrer" target="_blank">Gn 2:15</a></p></article><article class="added-prayer-route added-prayer"><h3>12. Oração de reconciliação</h3><p>Pai misericordioso, reconheço que preciso da tua graça. Mostra-me o mal que devo abandonar, dá-me sinceridade para reparar o dano causado e coragem para buscar a reconciliação com prudência. Que eu saiba perdoar sem negar a verdade nem permanecer em situações de abuso. Amém.</p><p class="scripture-source">Meditação bíblica: <a class="versiculo-link" href="https://www.bibliaonline.com.br/acf/ef/4/32" rel="noopener noreferrer" target="_blank">Ef 4:32</a></p></article></div></div></body>
 </html>
