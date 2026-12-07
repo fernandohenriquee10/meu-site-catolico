@@ -504,7 +504,7 @@
     $('backToLoginFromReset').addEventListener('click', () => setAuthView('login'));
     $('backToLoginFromRecovery').addEventListener('click', () => setAuthView('login'));
 
-    $('resetPasswordForm').addEventListener('submit', async (event) => { event.preventDefault(); if (blockPreviewRedirect()) return;dForm').addEventListener('submit', async (event) => { event.preventDefault(); if (blockPreviewRedirect()) return;
+    $('resetPasswordForm').addEventListener('submit', async (event) => { event.preventDefault(); if (blockPreviewRedirect()) return;
       event.preventDefault();
       try { showError('');
       const email = $('resetEmail').value.trim();
