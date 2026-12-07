@@ -17,6 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
             radioPlayerButton.className = 'loading';
             radioPlayerButton.textContent = '▶';
             radioStatus.textContent = 'Carregando...';
+            radioPlayerButton.setAttribute('aria-pressed', 'true');
 
             catholicRadio.load();
             const playPromise = catholicRadio.play();
@@ -27,12 +28,14 @@ document.addEventListener('DOMContentLoaded', () => {
                     radioPlayerButton.className = 'playing';
                     radioPlayerButton.textContent = '❚❚';
                     radioStatus.textContent = 'Tocando Rádio Aparecida';
+                    radioPlayerButton.setAttribute('aria-pressed', 'true');
                 }).catch(err => {
                     if (attemptId !== radioAttemptId) return;
                     isConnecting = false;
                     console.warn('Bloqueio ou falha de reprodução:', err);
                     radioPlayerButton.className = '';
                     radioPlayerButton.textContent = '▶';
+                    radioPlayerButton.setAttribute('aria-pressed', 'false');
                     radioStatus.textContent = err?.name === 'NotAllowedError'
                         ? 'Toque em reproduzir para iniciar a rádio.'
                         : 'Não foi possível iniciar a Rádio Aparecida. Confira sua conexão e tente novamente.';
@@ -49,6 +52,7 @@ document.addEventListener('DOMContentLoaded', () => {
             radioPlayerButton.className = '';
             radioPlayerButton.textContent = '▶';
             radioStatus.textContent = 'Rádio Católica';
+            radioPlayerButton.setAttribute('aria-pressed', 'false');
         };
 
         radioPlayerButton.addEventListener('click', () => {
@@ -75,6 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
             radioPlayerButton.className = 'playing';
             radioPlayerButton.textContent = '❚❚';
             radioStatus.textContent = 'Tocando Rádio Aparecida';
+            radioPlayerButton.setAttribute('aria-pressed', 'true');
         });
 
         catholicRadio.addEventListener('error', () => {
@@ -83,48 +88,91 @@ document.addEventListener('DOMContentLoaded', () => {
             radioPlayerButton.className = '';
             radioPlayerButton.textContent = '▶';
             radioStatus.textContent = 'A Rádio Aparecida está indisponível no momento. Confira sua conexão e tente novamente.';
+            radioPlayerButton.setAttribute('aria-pressed', 'false');
         });
 
-        // --- Gerenciador de Modais (geral) ---
-        const modals = document.querySelectorAll('.modal');
-        const modalButtons = document.querySelectorAll('[data-modal-target]');
-        const closeButtons = document.querySelectorAll('.close-button');
+        // --- Gerenciador acessível de modais ---
+        const modals = [...document.querySelectorAll('.modal[role="dialog"]')];
+        let lastModalTrigger = null;
+        let activeModal = null;
+
+        const getModalFocusables = modal => [...modal.querySelectorAll(
+            'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )].filter(el => !el.hidden && el.getAttribute('aria-hidden') !== 'true' && el.getClientRects().length);
+
+        const closeActiveModal = () => {
+            if (!activeModal) return;
+            const closingModal = activeModal;
+            closingModal.classList.remove('active');
+            closingModal.setAttribute('aria-hidden', 'true');
+            activeModal = null;
+            document.body.classList.remove('modal-open');
+            if (lastModalTrigger?.isConnected) lastModalTrigger.focus();
+            lastModalTrigger = null;
+        };
 
         window.abrirModalPorId = (id) => {
             const modal = document.getElementById(id);
-            if (modal) {
-                fecharTodosModais();
-                modal.classList.add('active');
-                document.body.classList.add('modal-open');
+            if (!modal || !modal.matches('.modal[role="dialog"]')) return;
+            if (activeModal && activeModal !== modal) {
+                activeModal.classList.remove('active');
+                activeModal.setAttribute('aria-hidden', 'true');
             }
-        };
-
-        const fecharTodosModais = () => {
-            modals.forEach(m => m.classList.remove('active'));
-            document.body.classList.remove('modal-open');
-        };
-        window.fecharTodosModais = fecharTodosModais;
-
-        modalButtons.forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                e.preventDefault();
-                const targetId = btn.getAttribute('data-modal-target');
-                abrirModalPorId(targetId);
+            if (!activeModal) lastModalTrigger = document.activeElement;
+            activeModal = modal;
+            modal.setAttribute('aria-hidden', 'false');
+            modal.classList.add('active');
+            document.body.classList.add('modal-open');
+            requestAnimationFrame(() => {
+                const focusables = getModalFocusables(modal);
+                (focusables[0] || modal.querySelector('.modal-content') || modal).focus();
             });
-        });
-
-        closeButtons.forEach(btn => {
-            btn.addEventListener('click', fecharTodosModais);
-        });
-
+        };
+        window.fecharTodosModais = closeActiveModal;
         modals.forEach(modal => {
-            modal.addEventListener('click', (e) => {
-                if (e.target === modal) fecharTodosModais();
-            });
+            if (!modal.classList.contains('active')) modal.setAttribute('aria-hidden', 'true');
+            const content = modal.querySelector('.modal-content');
+            if (content && !content.hasAttribute('tabindex')) content.setAttribute('tabindex', '-1');
         });
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') fecharTodosModais();
+        // Delegação única de eventos para abrir/fechar modais, inclusive links já existentes.
+        document.addEventListener('click', event => {
+            const trigger = event.target.closest('[data-modal-target]');
+            if (trigger) {
+                event.preventDefault();
+                lastModalTrigger = trigger;
+                window.abrirModalPorId(trigger.getAttribute('data-modal-target'));
+                return;
+            }
+            const closeButton = event.target.closest('.modal .close-button');
+            if (closeButton) {
+                closeActiveModal();
+                return;
+            }
+            if (activeModal && event.target === activeModal) closeActiveModal();
+        });
+
+        document.addEventListener('keydown', event => {
+            if (!activeModal) return;
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                closeActiveModal();
+                return;
+            }
+            if (event.key !== 'Tab') return;
+            const focusables = getModalFocusables(activeModal);
+            if (!focusables.length) {
+                event.preventDefault();
+                activeModal.querySelector('.modal-content')?.focus();
+                return;
+            }
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (event.shiftKey && (document.activeElement === first || !activeModal.contains(document.activeElement))) {
+                event.preventDefault(); last.focus();
+            } else if (!event.shiftKey && (document.activeElement === last || !activeModal.contains(document.activeElement))) {
+                event.preventDefault(); first.focus();
+            }
         });
 
         // --- Aviso informativo de privacidade, sem consentimento publicitário ---
@@ -132,76 +180,79 @@ document.addEventListener('DOMContentLoaded', () => {
         const cookieAcceptBtn = document.getElementById('cookieAcceptBtn');
         const COOKIE_CONSENT_KEY = 'privacy_notice_dismissed';
 
-        if (localStorage.getItem(COOKIE_CONSENT_KEY) === 'true') {
-            cookieBanner.classList.add('hidden');
+        try {
+            if (localStorage.getItem(COOKIE_CONSENT_KEY) === 'true') cookieBanner.classList.add('hidden');
+        } catch (error) {
+            console.info('O armazenamento local está indisponível; o aviso poderá reaparecer nesta visita.');
         }
 
         cookieAcceptBtn.addEventListener('click', () => {
-            localStorage.setItem(COOKIE_CONSENT_KEY, 'true');
+            try { localStorage.setItem(COOKIE_CONSENT_KEY, 'true'); }
+            catch (error) { console.info('Não foi possível guardar a preferência de ocultar o aviso.'); }
             cookieBanner.classList.add('hidden');
         });
 
         // Autenticação e Conversas usam a integração segura com Supabase adicionada ao final do arquivo.
 
         // ============================================================
-        // PESQUISA FUNCIONAL
+        // PESQUISA DOS TÍTULOS DE ORAÇÕES, MISTÉRIOS E SEÇÕES
         // ============================================================
-
         const searchInput = document.getElementById('searchInput');
         const searchButton = document.getElementById('searchButton');
-        const allButtons = document.querySelectorAll('.botao-misterio, .botao-secao');
+        const searchStatus = document.getElementById('searchStatus');
+        const searchableButtons = [...document.querySelectorAll('.botao-misterio, .botao-secao')];
+        const normalizeSearchText = value => (value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
+
+        const prayerCategories = [...document.querySelectorAll('.prayer-category')];
 
         function performSearch(query) {
-            const q = query.toLowerCase().trim();
-            if (!q) {
-                allButtons.forEach(btn => btn.style.display = '');
-                const existingMsg = document.getElementById('searchNoResults');
-                if (existingMsg) existingMsg.remove();
+            const normalizedQuery = normalizeSearchText(query);
+            if (!normalizedQuery) {
+                searchableButtons.forEach(button => { button.hidden = false; });
+                prayerCategories.forEach(category => {
+                    category.hidden = false;
+                    category.open = category.id === 'misteriosGroup';
+                });
+                if (searchStatus) {
+                    searchStatus.textContent = '';
+                    searchStatus.classList.remove('is-visible');
+                }
                 return;
             }
-            let found = false;
-            allButtons.forEach(btn => {
-                const text = btn.textContent.toLowerCase();
-                if (text.includes(q)) {
-                    btn.style.display = '';
-                    found = true;
-                } else {
-                    btn.style.display = 'none';
-                }
+
+            const matches = searchableButtons.filter(button => normalizeSearchText(button.textContent).includes(normalizedQuery));
+            const matchingButtons = new Set(matches);
+            let visibleResultCount = 0;
+            prayerCategories.forEach(category => {
+                const categoryButtons = searchableButtons.filter(button => category.contains(button));
+                const titleMatches = normalizeSearchText(category.querySelector('.prayer-category-name')?.textContent).includes(normalizedQuery);
+                const categoryMatches = titleMatches || categoryButtons.some(button => matchingButtons.has(button));
+                category.hidden = !categoryMatches;
+                category.open = categoryMatches;
+                categoryButtons.forEach(button => {
+                    const isMatch = titleMatches || matchingButtons.has(button);
+                    button.hidden = !isMatch;
+                    if (isMatch) visibleResultCount++;
+                });
             });
-            const existingMsg = document.getElementById('searchNoResults');
-            if (!found) {
-                if (!existingMsg) {
-                    const msg = document.createElement('p');
-                    msg.id = 'searchNoResults';
-                    msg.style.textAlign = 'center';
-                    msg.style.color = '#ffd6e0';
-                    msg.style.margin = '2rem 0';
-                    msg.style.fontSize = '1.1rem';
-                    msg.textContent = `Nenhum resultado encontrado para "${q}". Tente outra palavra.`;
-                    document.querySelector('main').appendChild(msg);
-                }
-            } else {
-                if (existingMsg) existingMsg.remove();
+            if (searchStatus) {
+                searchStatus.textContent = visibleResultCount
+                    ? `${visibleResultCount} ${visibleResultCount === 1 ? 'resultado encontrado' : 'resultados encontrados'} para “${query.trim()}”.`
+                    : `Nenhum resultado encontrado para “${query.trim()}”. Tente outra palavra ou limpe a busca para ver todas as categorias.`;
+                searchStatus.classList.add('is-visible');
             }
         }
 
-        searchButton.addEventListener('click', () => {
-            performSearch(searchInput.value);
+        searchButton.addEventListener('click', () => performSearch(searchInput.value));
+        searchInput.addEventListener('keydown', event => {
+            if (event.key === 'Enter') { event.preventDefault(); performSearch(searchInput.value); }
         });
-
-        searchInput.addEventListener('keydown', (e) => {
-            if (e.key === 'Enter') {
-                performSearch(searchInput.value);
-            }
-        });
-
-        allButtons.forEach(btn => {
-            btn.addEventListener('click', () => {
+        searchableButtons.forEach(button => button.addEventListener('click', () => {
+            if (searchInput.value) {
                 searchInput.value = '';
                 performSearch('');
-            });
-        });
+            }
+        }));
 
         // Os componentes de conta e feedback são inicializados pela integração Supabase.
 
