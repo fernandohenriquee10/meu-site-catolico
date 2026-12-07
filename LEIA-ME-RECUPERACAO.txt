@@ -1,0 +1,9 @@
+REZA DO TERÇO — CÓPIA DO VISUAL DAS CAPTURAS
+
+Esta pasta contém os arquivos públicos do site que aparece nas duas capturas enviadas em 07/12/2026: título grande no cabeçalho, busca e Rádio Católica; chamada “Sua fé, em cada momento do dia”; navegação rápida e cards sobre o fundo da igreja.
+
+Origem conferida: https://remarkable-taffy-ba71a8.netlify.app/
+
+Como usar: extraia o ZIP e abra a pasta Reza_do_Terco_Captura no IntelliJ. O index.html fica na raiz; preserve as pastas css/ e js/. Os links locais para políticas apontam para os arquivos HTML incluídos.
+
+Faça uma cópia de segurança da sua pasta atual antes de substituir arquivos. Este ZIP é uma cópia do site público que corresponde ao visual das imagens; não é a branch da PR #3 nem da PR #4 e não inclui o commit local que possa estar apenas no seu computador. Não faça push para main até conferirmos o Git.
