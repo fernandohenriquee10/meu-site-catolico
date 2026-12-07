@@ -35,7 +35,7 @@
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     }[ch]));
     const showModal = (id) => window.abrirModalPorId?.(id);
-    const APP_REDIRECT_URL = 'https://remarkable-taffy-ba71a8.netlify.app/';
+    const APP_REDIRECT_URL = 'https://remarkable-taffy-ba71a8.netlify.app/';    // A prévia Netlify não deve iniciar fluxos que enviem callbacks de autenticação.    // A allowlist de redirects do Supabase não é pública; qualquer callback poderia cair no Site URL (produção).    const PREVIEW_REDIRECT_BLOCKED = window.location.origin !== APP_REDIRECT_URL.replace(/\/$/, '');    const blockPreviewRedirect = () => {      if (!PREVIEW_REDIRECT_BLOCKED) return false;      showError('A autenticação com retorno por e-mail/provedor está pausada nesta prévia para evitar redirecionamento à produção.');      return true;    };
     // authButton ganha data-modal-target só após consultar a sessão do Supabase;
     // por isso o listener genérico instalado antes não o captura.
     authButton.addEventListener('click', (event) => {
@@ -494,7 +494,7 @@
       $('resetEmail').value = $('loginEmail').value.trim();
       setAuthView('reset');
     });
-    $('resendConfirmationBtn').addEventListener('click', async () => {
+    $('resendConfirmationBtn').addEventListener('click', async () => { if (blockPreviewRedirect()) return;
       const email = $('loginEmail').value.trim();
       if (!email) return showError('Digite seu e-mail no campo acima primeiro.');
       const { error } = await client.auth.resend({ type: 'signup', email, options: { emailRedirectTo: APP_REDIRECT_URL } });
@@ -504,7 +504,7 @@
     $('backToLoginFromReset').addEventListener('click', () => setAuthView('login'));
     $('backToLoginFromRecovery').addEventListener('click', () => setAuthView('login'));
 
-    $('resetPasswordForm').addEventListener('submit', async (event) => {
+    $('resetPasswor
       event.preventDefault();
       try { showError('');
       const email = $('resetEmail').value.trim();
@@ -528,7 +528,7 @@
       } catch (error) { console.error('Falha de autenticação:', error); showError('Não foi possível conectar ao serviço de contas. Confira a internet e tente novamente mais tarde.'); }
     });
 
-    $('loginForm').addEventListener('submit', async (event) => {
+    $('loginForm').addEventListener('submit', async (event) => { event.preventDefault(); if (blockPreviewRedirect()) return;
       event.preventDefault();
       try { showError('');
       setResendConfirmationVisible(false);
@@ -544,7 +544,7 @@
       } catch (error) { console.error('Falha de autenticação:', error); showError('Não foi possível conectar ao serviço de contas. Confira a internet e tente novamente mais tarde.'); }
     });
 
-    $('registerForm').addEventListener('submit', async (event) => {
+    $('registerForm').addEventListener('submit', async (event) => { event.preventDefault(); if (blockPreviewRedirect()) return;
       event.preventDefault();
       try { showError('');
       const displayName = $('registerName').value.trim();
@@ -560,7 +560,7 @@
       } catch (error) { console.error('Falha de autenticação:', error); showError('Não foi possível conectar ao serviço de contas. Confira a internet e tente novamente mais tarde.'); }
     });
 
-    document.querySelectorAll('.social-btn').forEach((button) => button.addEventListener('click', async () => {
+    document.querySelectorAll('.social-btn').forEach((button) => button.addEventListener('click', async () => { if (blockPreviewRedirect()) return; if (blockPreviewRedirect()) return;
       showError('');
       const provider = button.dataset.social;
       if (!['google', 'facebook', 'apple'].includes(provider)) return showError('Opção de acesso inválida.');
@@ -682,7 +682,7 @@
       $('editPublicAliasForm').classList.add('active');
     });
 
-    $('saveEmailBtn').addEventListener('click', async () => {
+    $('saveEmailBtn').addEventListener('click', async () => { if (blockPreviewRedirect()) return; if (blockPreviewRedirect()) return;
       const email = $('editEmail').value.trim();
       if (!email || !email.includes('@')) return alert('Digite um e-mail válido.');
       const { error } = await client.auth.updateUser({ email });
