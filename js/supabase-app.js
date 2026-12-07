@@ -22,14 +22,14 @@
     const explainAuthError = (error, fallback) => {
       const raw = String(error?.message || '').trim();
       const message = raw.toLowerCase();
+      if (/fetch|network|failed to fetch|timeout|abort|unreachable/i.test(message)) return 'Não foi possível conectar ao serviço de contas. Confira a internet e tente novamente mais tarde.';
       if (/email not confirmed|email_not_confirmed/i.test(message)) return 'Seu e-mail ainda não foi confirmado. Use “Reenviar confirmação do e-mail” e abra o link mais recente.';
       if (/email already confirmed|already confirmed/i.test(message)) return 'Este e-mail já está confirmado. Entre normalmente com sua conta.';
       if (/already registered|already exists|user already/i.test(message)) return 'Este e-mail já tem uma conta. Entre usando o método com que ela foi criada.';
       if (/rate limit|too many requests|email.*limit/i.test(message)) return 'Muitas tentativas em pouco tempo. Aguarde antes de tentar de novo.';
       if (/password|weak password/i.test(message)) return 'A senha não atende aos requisitos. Use pelo menos 8 caracteres.';
       if (/redirect|callback/i.test(message)) return 'O endereço de retorno não foi aceito. Confira a URL do site nas configurações de autenticação.';
-      if (/email|mail/i.test(message)) return `Problema com o e-mail: ${raw}`;
-      return raw ? `${fallback} Detalhe: ${raw}` : fallback;
+      return fallback;
     };
     const escapeHtml = (value) => String(value ?? '').replace(/[&<>"']/g, (ch) => ({
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -40,6 +40,7 @@
     // por isso o listener genérico instalado antes não o captura.
     authButton.addEventListener('click', (event) => {
       event.preventDefault();
+      event.stopPropagation(); // o botão já escolhe o modal; evite abrir duas vezes por delegação
       showModal(authButton.dataset.modalTarget || 'modalAuth');
     });
     const userName = () => currentProfile?.display_name || currentUser?.user_metadata?.display_name || currentUser?.user_metadata?.full_name || currentUser?.email || 'Usuário';
@@ -504,15 +505,18 @@
     $('backToLoginFromRecovery').addEventListener('click', () => setAuthView('login'));
 
     $('resetPasswordForm').addEventListener('submit', async (event) => {
-      event.preventDefault(); showError('');
+      event.preventDefault();
+      try { showError('');
       const email = $('resetEmail').value.trim();
       const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: APP_REDIRECT_URL });
       if (error) { console.error('Supabase password reset request failed:', error); return showError(explainAuthError(error, 'Não foi possível solicitar a recuperação.')); }
       showError('Se houver uma conta para esse endereço, enviaremos um link para redefinir a senha. Confira também o spam.');
+      } catch (error) { console.error('Falha de autenticação:', error); showError('Não foi possível conectar ao serviço de contas. Confira a internet e tente novamente mais tarde.'); }
     });
 
     $('newPasswordForm').addEventListener('submit', async (event) => {
-      event.preventDefault(); showError('');
+      event.preventDefault();
+      try { showError('');
       const password = $('recoveryNewPassword').value;
       if (password.length < 8) return showError('Use uma senha com pelo menos 8 caracteres.');
       if (password !== $('recoveryConfirmPassword').value) return showError('As senhas não coincidem.');
@@ -521,10 +525,12 @@
       $('recoveryNewPassword').value = ''; $('recoveryConfirmPassword').value = '';
       window.fecharTodosModais?.();
       alert('Senha redefinida com sucesso. Sua sessão está ativa.');
+      } catch (error) { console.error('Falha de autenticação:', error); showError('Não foi possível conectar ao serviço de contas. Confira a internet e tente novamente mais tarde.'); }
     });
 
     $('loginForm').addEventListener('submit', async (event) => {
-      event.preventDefault(); showError('');
+      event.preventDefault();
+      try { showError('');
       setResendConfirmationVisible(false);
       const email = $('loginEmail').value.trim();
       const password = $('loginPassword').value;
@@ -535,10 +541,12 @@
         setResendConfirmationVisible(unconfirmed);
         showError(explainAuthError(error, 'Não foi possível entrar.'));
       } else window.fecharTodosModais?.();
+      } catch (error) { console.error('Falha de autenticação:', error); showError('Não foi possível conectar ao serviço de contas. Confira a internet e tente novamente mais tarde.'); }
     });
 
     $('registerForm').addEventListener('submit', async (event) => {
-      event.preventDefault(); showError('');
+      event.preventDefault();
+      try { showError('');
       const displayName = $('registerName').value.trim();
       const email = $('registerEmail').value.trim();
       const password = $('registerPassword').value;
@@ -549,13 +557,36 @@
         setResendConfirmationVisible(data.user?.identities?.length !== 0);
         showError('Conta criada. Confirme o e-mail; o link retorna à página inicial do site.');
       } else window.fecharTodosModais?.();
+      } catch (error) { console.error('Falha de autenticação:', error); showError('Não foi possível conectar ao serviço de contas. Confira a internet e tente novamente mais tarde.'); }
     });
 
     document.querySelectorAll('.social-btn').forEach((button) => button.addEventListener('click', async () => {
       showError('');
       const provider = button.dataset.social;
-      const { error } = await client.auth.signInWithOAuth({ provider, options: { redirectTo: APP_REDIRECT_URL, queryParams: provider === 'google' ? { prompt: 'select_account' } : undefined } });
-      if (error) { console.error(`${provider} OAuth failed:`, error); showError(explainAuthError(error, `Não foi possível conectar com ${provider}.`)); }
+      if (!['google', 'facebook', 'apple'].includes(provider)) return showError('Opção de acesso inválida.');
+      button.disabled = true;
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 8000);
+      try {
+        showError('Verificando a conexão para entrar…');
+        const response = await fetch(`${SUPABASE_URL}/auth/v1/settings`, {
+          headers: { apikey: SUPABASE_ANON_KEY }, signal: controller.signal,
+          credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store'
+        });
+        if (!response.ok) throw new Error('Serviço de autenticação indisponível');
+        const settings = await response.json();
+        if (settings?.external?.[provider] === false) {
+          return showError(`O acesso com ${provider === 'google' ? 'Google' : provider === 'facebook' ? 'Facebook' : 'Apple'} ainda não está configurado. Use outro método ou tente mais tarde.`);
+        }
+        const { error } = await client.auth.signInWithOAuth({ provider, options: { redirectTo: APP_REDIRECT_URL, queryParams: provider === 'google' ? { prompt: 'select_account' } : undefined } });
+        if (error) showError(explainAuthError(error, `Não foi possível conectar com ${provider}.`));
+      } catch (error) {
+        console.error('Falha ao verificar acesso social:', error);
+        showError('Não foi possível conectar ao serviço de contas agora. Verifique sua internet e tente novamente mais tarde.');
+      } finally {
+        clearTimeout(timer);
+        button.disabled = false;
+      }
     }));
 
     $('profileAvatarLarge').addEventListener('click', () => $('profileAvatarInput').click());
@@ -709,7 +740,7 @@
       }
       setTimeout(() => refreshSession(session), 0);
     });
-    client.auth.getSession().then(({ data }) => refreshSession(data.session));
+    client.auth.getSession().then(({ data }) => refreshSession(data.session)).catch(() => showError('Não foi possível conectar ao serviço de contas. Confira a internet e tente novamente mais tarde.'));
     window.__renderFeedback = renderFeedback;
   });
 })();
