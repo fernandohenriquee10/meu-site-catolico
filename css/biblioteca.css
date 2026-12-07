@@ -171,3 +171,7 @@ main { max-width: 1080px; padding: 1.35rem 1rem 3rem; }
   .secondary-disclosure summary { align-items:flex-start; flex-direction:column; gap:.15rem; }
   .secondary-disclosure summary::after { position:absolute; right:1rem; }
 }
+.search-bar-wrapper { display:block; }
+#mainSearchBar { width:100%; margin-inline:auto; }
+.search-help { text-align:center; }
+.secondary-disclosure summary { position:relative; padding-right:2.2rem; }
