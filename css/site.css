@@ -100,7 +100,6 @@
         .search-bar input {
             flex: 1;
             border: none;
-            outline: none;
             font-size: 1rem;
             font-family: 'Poppins', sans-serif;
             color: #333;
@@ -176,7 +175,6 @@
             transition: all 0.3s ease;
             font-size: 1.3rem;
             color: white;
-            outline: none;
         }
 
         #radio-player-button:hover {
@@ -466,6 +464,10 @@
             justify-content: center;
             border-radius: 50%;
             background: rgba(214, 51, 132, 0.08);
+            border: 0;
+            padding: 0;
+            line-height: 1;
+            font-family: inherit;
         }
 
         .close-button:hover,
@@ -677,7 +679,6 @@
 
         .auth-modal .auth-form input:focus,
         .auth-modal .auth-form select:focus {
-            outline: none;
             border-color: var(--primary);
         }
 
@@ -934,7 +935,6 @@
         }
 
         .profile-modal .profile-edit-form .form-row input:focus {
-            outline: none;
             border-color: var(--primary);
         }
 
@@ -1062,7 +1062,6 @@
         }
 
         .feedback-modal textarea:focus {
-            outline: none;
             border-color: var(--primary);
         }
 
@@ -1527,3 +1526,62 @@
 .added-prayer h3 { color: var(--primary-dark); font-size: 1.08rem; margin: 0 0 7px; }
 .added-prayer .scripture-source { border-top: 1px solid rgba(142,0,56,.12); font-size: .94rem; padding-top: 8px; }
 @media (max-width: 600px) { .added-prayer-route { padding: 12px 13px; } }
+
+
+/* Focus indicator shared by interactive controls; gold is consistent with the existing palette. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 3px solid #ffe08a;
+    outline-offset: 3px;
+}
+.close-button:focus-visible {
+    outline-color: var(--primary-dark);
+    outline-offset: 2px;
+}
+.search-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+.search-status.is-visible {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: .55rem auto 0;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    color: #ffd6e0;
+    font-size: .95rem;
+}
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+[hidden] { display: none !important; }
+
+.feedback-modal .feedback-retry-btn {
+    min-height: 44px;
+    margin: .25rem auto .5rem;
+    padding: .65rem 1.1rem;
+    border: 1px solid var(--primary-dark);
+    border-radius: 10px;
+    background: #fff;
+    color: var(--primary-dark);
+    font: 600 .92rem 'Poppins', sans-serif;
+    cursor: pointer;
+}
+.feedback-modal .feedback-retry-btn:hover {
+    background: #fff5f8;
+    border-color: var(--primary);
+}
