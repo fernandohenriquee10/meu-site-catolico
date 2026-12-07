@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"/>
@@ -59,8 +58,8 @@
 </section>
 <nav aria-label="Acesso rápido às seções" class="app-quick-nav"><a href="#misteriosGroup"><span aria-hidden="true">✧</span><strong>Mistérios do Terço</strong><small>Comece por aqui</small></a><a href="#biblioteca-catolica"><span aria-hidden="true">▤</span><strong>Biblioteca Católica</strong><small>Documentos e consulta</small></a></nav>
 <details class="app-daily secondary-disclosure" id="vida-diaria"><summary><strong id="dailyTitle">Para rezar e refletir</strong><small>Liturgia e conteúdos diários de fonte externa</small></summary><div class="app-daily-grid">
-<a href="https://homilias.com.br/liturgia-diaria/" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">✦</span><span><strong>Liturgia do dia</strong><small>Leituras e calendário · Portal Homilias</small></span><b aria-hidden="true">↗</b></a>
-<a href="https://homilias.com.br/evangelho-do-dia/" rel="noopener noreferrer" target="_blank"><span aria-hidden="true">✝</span><span><strong>Evangelho e homilia</strong><small>Reflexão e santo do dia · Portal Homilias</small></span><b aria-hidden="true">↗</b></a>
+<button aria-haspopup="dialog" aria-label="Abrir Liturgia diária atualizada do Portal Homilias" class="daily-embed-trigger" data-modal-target="modalDailyLiturgy" type="button"><span aria-hidden="true">✦</span><span><strong>Liturgia do dia</strong><small>Leituras e calendário · Portal Homilias</small></span><b aria-hidden="true">↗</b></button>
+<button aria-haspopup="dialog" aria-label="Abrir Evangelho e homilia atualizados do Portal Homilias" class="daily-embed-trigger" data-modal-target="modalDailyGospel" type="button"><span aria-hidden="true">✝</span><span><strong>Evangelho e homilia</strong><small>Reflexão e santo do dia · Portal Homilias</small></span><b aria-hidden="true">↗</b></button>
 <a href="#localToolsTitle"><span aria-hidden="true">♡</span><span><strong>Minha oração</strong><small>Áudio e progresso no seu aparelho</small></span><b aria-hidden="true">↓</b></a>
 </div></details>
 <details class="prayer-category" id="misteriosGroup" open=""><summary><span aria-level="2" class="prayer-category-name" role="heading">Santos Mistérios do Terço</span><span class="prayer-category-count">4 roteiros</span></summary><p class="prayer-category-description">Os quatro grupos de mistérios para meditar o Rosário.</p><div class="container-cards" id="misteriosContainer">
@@ -327,7 +326,7 @@
 </div>
 </section>
 </main>
-<footer>
+<div aria-labelledby="modalDailyLiturgyTitle" aria-modal="true" class="modal daily-source-modal" data-daily-embed="true" id="modalDailyLiturgy" role="dialog"><div class="modal-content daily-source-content" tabindex="-1"><button aria-label="Fechar janela" class="close-button" type="button">×</button><h2 id="modalDailyLiturgyTitle">Liturgia diária do dia</h2><p aria-live="polite" class="daily-content-date" data-daily-date="true" role="status">As informações do dia são carregadas da fonte externa ao abrir.</p><p class="daily-source-note">Conteúdo externo do Portal Homilias. As leituras e a reflexão são fornecidas e atualizadas pelo publicador; esta página não copia nem armazena o texto integral.</p><iframe class="daily-source-frame" data-src="https://homilias.com.br/liturgia-diaria/" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms" title="Liturgia diária do dia — Portal Homilias"></iframe><a class="daily-source-fallback" href="https://homilias.com.br/liturgia-diaria/" rel="noopener noreferrer" target="_blank">Se o conteúdo não aparecer, abrir no Portal Homilias ↗</a></div></div><div aria-labelledby="modalDailyGospelTitle" aria-modal="true" class="modal daily-source-modal" data-daily-embed="true" id="modalDailyGospel" role="dialog"><div class="modal-content daily-source-content" tabindex="-1"><button aria-label="Fechar janela" class="close-button" type="button">×</button><h2 id="modalDailyGospelTitle">Evangelho e homilia do dia</h2><p aria-live="polite" class="daily-content-date" data-daily-date="true" role="status">As informações do dia são carregadas da fonte externa ao abrir.</p><p class="daily-source-note">Conteúdo externo do Portal Homilias. As leituras e a reflexão são fornecidas e atualizadas pelo publicador; esta página não copia nem armazena o texto integral.</p><iframe class="daily-source-frame" data-src="https://homilias.com.br/evangelho-do-dia/" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms" title="Evangelho e homilia do dia — Portal Homilias"></iframe><a class="daily-source-fallback" href="https://homilias.com.br/evangelho-do-dia/" rel="noopener noreferrer" target="_blank">Se o conteúdo não aparecer, abrir no Portal Homilias ↗</a></div></div><footer>
 <p class="quote">“Quem reza com adoração e joelhos no chão, transforma o céu em altar.”</p>
 <div class="footer-links">
 <a href="#modalBomCristao" onclick="abrirModalPorId('modalBomCristao'); return false;">Disciplina</a> |
@@ -1805,7 +1804,7 @@
 <li><strong><em>Christus Vivit</em> (2019) – Papa Francisco</strong> – Sobre os jovens, a fé e o discernimento vocacional. Escrita após o Sínodo dos Jovens, é uma carta dirigida aos jovens de todo o mundo, encorajando-os a serem protagonistas da fé e da mudança na Igreja. <a class="documento-link" href="https://www.vatican.va/content/francesco/pt/apost_exhortations/documents/papa-francesco_esortazione-ap_20190325_christus-vivit.html" rel="noopener noreferrer" target="_blank">Leia aqui</a></li>
 <li><strong><em>Querida Amazonia</em> (2020) – Papa Francisco</strong> – Sobre a região amazônica, convocando um compromisso integral com a ecologia, a justiça social e a inculturação da fé, valorizando os povos indígenas e suas culturas. <a class="documento-link" href="https://www.vatican.va/content/francesco/pt/apost_exhortations/documents/papa-francesco_esortazione-ap_20200202_querida-amazonia.html" rel="noopener noreferrer" target="_blank">Leia aqui</a></li>
 <li><strong><em>C’est la Confiance</em> (2023) – Papa Francisco</strong> – Sobre a confiança no amor misericordioso de Deus, inspirada na vida e espiritualidade de Santa Teresinha do Menino Jesus, que é proclamada Doutora da Igreja.
-            </li></ul>
+             <a href="https://www.vatican.va/content/francesco/en/apost_exhortations/documents/20231015-santateresa-delbambinogesu.html" rel="noopener noreferrer" target="_blank">Texto oficial da Santa Sé (inglês)</a> · versão publicada em 15 de outubro de 2023.</li></ul>
 </div>
 </div>
 </div>
@@ -1820,10 +1819,7 @@
 <h3>Exemplos de Constituições Apostólicas:</h3>
 <ul>
 <li><strong><em>Munificentissimus Deus</em> (1950) – Papa Pio XII</strong> – Define o dogma da Assunção de Nossa Senhora em corpo e alma ao Céu, um dos poucos dogmas marianos proclamados por um Papa no século XX. <a class="documento-link" href="https://www.vatican.va/content/pius-xii/pt/apost_constitutions/documents/hf_p-xii_apc_19501101_munificentissimus-deus.html" rel="noopener noreferrer" target="_blank">Leia aqui</a></li>
-<li><strong><em>Ineffabilis Deus</em> (1854) – Papa Pio IX</strong> – Define o dogma da Imaculada Conceição de Maria, proclamando que a Virgem Maria foi concebida sem pecado original por uma graça especial de Deus.
-                <li><strong><em>Sacrosanctum Concilium</em> (1963) – Papa Paulo VI</strong> – Na verdade, é a Constituição Apostólica do Concílio Vaticano II sobre a Sagrada Liturgia, que promoveu a reforma litúrgica e o uso da língua vernácula na Missa. <a class="documento-link" href="https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19631204_sacrosanctum-concilium_po.html" rel="noopener noreferrer" target="_blank">Leia aqui</a></li>
-<li><strong><em>Praedicate Evangelium</em> (2022) – Papa Francisco</strong> – Sobre a reforma da Cúria Romana, reorganizando os dicastérios e estruturas do governo central da Igreja para uma maior eficiência e sinodalidade. <a class="documento-link" href="https://www.vatican.va/content/francesco/pt/apost_constitutions/documents/20220319-costituzione-ap-praedicate-evangelium.html" rel="noopener noreferrer" target="_blank">Leia aqui</a></li>
-</li></ul>
+<li>Sacrosanctum Concilium (1963) é a Constituição do Concílio Vaticano II sobre a Sagrada Liturgia, não uma Constituição Apostólica papal. <a href="https://www.vatican.va/archive/hist_councils/ii_vatican_council/documents/vat-ii_const_19631204_sacrosanctum-concilium_po.html" rel="noopener noreferrer" target="_blank">Ler o texto oficial da Santa Sé</a></li><li>Ineffabilis Deus (1854) — Papa Pio IX — Constituição Apostólica que definiu o dogma da Imaculada Conceição. <a href="https://www.vatican.va/content/pius-ix/en/documents/18541208-costituzione-apostolica-ineffabilis-deus.html" rel="noopener noreferrer" target="_blank">Texto oficial da Santa Sé (inglês)</a></li></ul>
 </div>
 </div>
 </div>
@@ -1833,7 +1829,7 @@
 <button aria-label="Fechar janela" class="close-button" type="button">×</button>
 <h2 id="dialog-title-modalMotuProprio">Motu Próprio</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
-<p>Um Motu Próprio é um documento emitido pelo Papa por iniciativa própria, sem a necessidade de consulta a outros órgãos da Igreja. Geralmente trata de assuntos específicos, disciplinares ou administrativos.</p>
+<p>Motu proprio (literalmente, “por iniciativa própria”) designa uma forma de ato pontifício. A expressão, sozinha, não permite concluir quais consultas ocorreram nem o alcance jurídico do documento; é necessário ler o texto e considerar normas posteriores.</p>
 <div class="rezas-container">
 <h3>Exemplos de Motu Próprio:</h3>
 <ul>
@@ -1851,22 +1847,20 @@
 <button aria-label="Fechar janela" class="close-button" type="button">×</button>
 <h2 id="dialog-title-modalBulasBreves">Bulas e Breves</h2>
 <img alt="Terço Católico" class="terco-img" src="https://images.pexels.com/photos/5875445/pexels-photo-5875445.jpeg"/>
-<p>As Bulas e Breves são documentos formais que têm um peso maior em termos de autoridade. As bulas são usadas para proclamações importantes, como definições de dogmas, convocações de concílios ou canonizações. Os breves são versões menos solenes, usadas para questões administrativas ou de menor porte.<p>
-<div class="rezas-container">
+<p>Bulas e breves são formas históricas de documentos pontifícios. Não constituem, por si sós, uma escala simples de autoridade: o alcance de cada documento depende do conteúdo, da autoridade que o emite e do contexto jurídico e pastoral.</p><p>
+</p><div class="rezas-container">
 <h3>Exemplos de Bulas:</h3>
 <ul>
-<li><strong><em>Unam Sanctam</em> (1302) – Papa Bonifácio VIII</strong> – Uma das bulas mais importantes da história, que afirma a plenitude do poder do Papa e a necessidade da submissão ao Romano Pontífice para a salvação. Como não há versão oficial em português no site do Vaticano, disponibilizamos o texto em latim e, abaixo, um resumo do seu conteúdo.
-                <li><strong><em>Ineffabilis Deus</em> (1854) – Papa Pio IX</strong> – Define o dogma da Imaculada Conceição de Maria.
-                <li><strong><em>Munificentissimus Deus</em> (1950) – Papa Pio XII</strong> – Define o dogma da Assunção de Nossa Senhora. <a class="documento-link" href="https://www.vatican.va/content/pius-xii/pt/apost_constitutions/documents/hf_p-xii_apc_19501101_munificentissimus-deus.html" rel="noopener noreferrer" target="_blank">Leia aqui</a></li>
-</li></li></ul>
+<li><strong><em>Unam Sanctam</em> (1302) – Papa Bonifácio VIII</strong> — bula histórica. Não encontrei uma página da Santa Sé com o texto integral direto confirmada nesta revisão. A Santa Sé reproduz uma citação latina em documento oficial: <a href="https://www.vatican.va/roman_curia/congregations/cfaith/cti_documents/rc_con_cfaith_doc_20070419_un-baptised-infants_po.html" rel="noopener noreferrer" target="_blank">consultar a referência da Santa Sé</a>. Para a transcrição do texto, veja a edição externa (não é o portal oficial do Vaticano): <a href="https://www.papalencyclicals.net/bon08/b8unam.htm" rel="noopener noreferrer" target="_blank">Papal Encyclicals</a></li><li><strong><em>Ineffabilis Deus</em> (1854) – Papa Pio IX</strong> — Constituição Apostólica que define o dogma da Imaculada Conceição (não uma bula). Texto oficial da Santa Sé, em inglês: <a href="https://www.vatican.va/content/pius-ix/en/documents/18541208-costituzione-apostolica-ineffabilis-deus.html" rel="noopener noreferrer" target="_blank">Ineffabilis Deus</a></li><li><strong><em>Munificentissimus Deus</em> (1950) – Papa Pio XII</strong> – Define o dogma da Assunção de Nossa Senhora. <a class="documento-link" href="https://www.vatican.va/content/pius-xii/pt/apost_constitutions/documents/hf_p-xii_apc_19501101_munificentissimus-deus.html" rel="noopener noreferrer" target="_blank">Leia aqui</a></li>
+</ul>
 <h4>Resumo da Bula <em>Unam Sanctam</em> (1302):</h4>
-<p>Esta bula é um dos documentos mais importantes da história da Igreja. Nela, o Papa Bonifácio VIII afirma a plenitude do poder espiritual do Papa e a necessidade de submissão ao Romano Pontífice para a salvação da alma. A bula declara que a Igreja é una, santa, católica e apostólica, e que fora dela não há salvação. Além disso, estabelece que tanto o poder espiritual quanto o temporal estão submetidos à autoridade do Papa, sendo este o único que pode julgar em questões de fé e moral, enquanto ele mesmo é julgado apenas por Deus. Este documento foi fundamental para a definição da supremacia papal na Idade Média.</p>
+<p>Resumo introdutório, não substitui a leitura do documento nem o desenvolvimento doutrinal posterior: <a href="https://www.vatican.va/roman_curia/congregations/cfaith/cti_documents/rc_con_cfaith_doc_20070419_un-baptised-infants_po.html" rel="noopener noreferrer" target="_blank">a Santa Sé cita uma passagem de Unam Sanctam</a>. Consulte a transcrição externa indicada acima e considere o contexto histórico e as explicações posteriores da Igreja.</p>
 <h3>Exemplos de Breves:</h3>
 <ul>
 <li>Os breves são usados para comunicar decisões, conceder privilégios, ou responder a questões menos solenes. Não há uma lista exaustiva, mas muitos documentos pontifícios de caráter administrativo são publicados como breves.</li>
 </ul>
 </div>
-</p></p></div>
+</div>
 </div>
 <!-- ==================== NOVOS MODAIS: POLÍTICA, TERMOS E COOKIES ==================== -->
 <div aria-labelledby="dialog-title-modalPolitica" aria-modal="true" class="modal feedback-modal" id="modalPolitica" role="dialog">
