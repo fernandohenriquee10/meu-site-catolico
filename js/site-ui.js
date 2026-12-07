@@ -123,16 +123,11 @@ document.addEventListener('DOMContentLoaded', () => {
             modal.setAttribute('aria-hidden', 'false');
             modal.classList.add('active');
             document.body.classList.add('modal-open');
-            if (modal.hasAttribute('data-daily-embed')) {
-                const frame = modal.querySelector('iframe[data-src]');
+            if (modal.hasAttribute('data-daily-dialog')) {
                 const dateLabel = modal.querySelector('[data-daily-date]');
                 if (dateLabel) {
                     const today = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full', timeZone: 'America/Bahia' }).format(new Date());
-                    dateLabel.textContent = `Solicitado à fonte externa em ${today}. O conteúdo é fornecido e atualizado pelo Portal Homilias.`;
-                }
-                if (frame) {
-                    const source = frame.getAttribute('data-src');
-                    if (source) frame.src = source;
+                    dateLabel.textContent = `Data em Barra do Choça: ${today}. Confirme a data na página externa.`;
                 }
             }
             requestAnimationFrame(() => {
