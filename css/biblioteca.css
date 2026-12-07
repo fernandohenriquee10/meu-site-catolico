@@ -199,3 +199,25 @@ main { max-width: 1080px; padding: 1.35rem 1rem 3rem; }
 .daily-metadata p { margin:.3rem 0; }
 .daily-metadata p:first-child { font-weight:600; color:#8e0038; }
 .daily-source-official { display:inline-flex; align-items:center; min-height:44px; margin:.65rem .5rem 0; color:#8e0038; font-weight:600; }
+
+/* Cabeçalho compacto: título e convite preservados, controles lado a lado em telas largas. */
+.header-intro-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(280px,400px); align-items:center; gap:1rem 1.6rem; max-width:1080px; margin:.7rem auto 0; text-align:left; }
+header .app-welcome-in-header { min-width:0; padding:.8rem 1rem; border-radius:14px; box-shadow:none; }
+header .app-welcome-in-header h2 { font-size:clamp(1.25rem,2.5vw,1.8rem); margin:.2rem 0 .3rem; }
+header .app-welcome-in-header p { max-width:none; margin:.2rem 0; font-size:.84rem; line-height:1.45; letter-spacing:0; color:rgba(255,255,255,.85); }
+header .app-welcome-in-header .header-welcome-detail { font-size:.75rem; color:rgba(255,255,255,.72); }
+header .app-welcome-actions { margin-top:.55rem; display:flex; flex-wrap:wrap; }
+header .app-welcome-actions a { min-height:40px; font-size:.8rem; padding:.5rem .75rem; }
+.header-tools .search-bar-wrapper { margin:0 auto .7rem; }
+.header-tools .search-help { text-align:center; }
+.header-tools .header-actions-wrapper { gap:.5rem; }
+.header-tools #radio-player-container { padding:.35rem .85rem; }
+@media(max-width:700px) {
+ .header-intro-grid { grid-template-columns:1fr; gap:.7rem; margin-top:.5rem; }
+ header .app-welcome-in-header { padding:.7rem .8rem; }
+ header .app-welcome-in-header h2 { font-size:1.22rem; }
+ header .app-welcome-in-header p { font-size:.8rem; }
+ header .app-welcome-actions { display:flex; }
+ header .app-welcome-actions a { flex:1 1 auto; text-align:center; justify-content:center; }
+ .header-tools .search-bar-wrapper { margin-bottom:.55rem; }
+}
